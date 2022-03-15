@@ -1,0 +1,59 @@
+import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
+import 'package:chillhall_app/components/basic_textfield.dart';
+import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/resources/color_resources.dart';
+import 'package:chillhall_app/theme/text_theme.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class ContactScreen extends StatelessWidget{
+  const ContactScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          BasicSliverAppBar(tittle: "Contact",),
+          SliverToBoxAdapter(
+            child: Container(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Contact Info",style: TextDecorations.getBoldTextStyle(context),),
+                  SizedBox(height: 8,),
+                  Row(
+                    children: [
+                      Icon(Icons.mail_outline,color: AppColors.white25,size: 14,),
+                      SizedBox(width: 4,),
+                      Text("info@chillhall.com",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(Icons.call,color: AppColors.white25,size: 14,),
+                      SizedBox(width: 4,),
+                      Text("+8801XXXXXXXXX (phone/whatsapp)",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
+                    ],
+                  ),
+                  SizedBox(height: 32,),
+
+                  //text fields
+                  BasicTextField(tittleText: "Your Name",hintText: "Your Name",),
+                  BasicTextField(tittleText: "Email Address",hintText: "demo@gmail.com",),
+                  BasicTextField(tittleText: "Contact Number",hintText: "Contact Number",),
+                  BasicTextField(tittleText: "Message",hintText: "your message",),
+                  SizedBox(height: 16,),
+                  ButtonFilled(width: MediaQuery.of(context).size.width,buttonText: "Send",),
+
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+}
