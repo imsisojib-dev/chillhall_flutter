@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 
 class Routes {
 
-  static const String MAIN_SCREEN = '/main';
+  static const String MAIN_SCREEN = '/';
   static const String HOME_SCREEN = '/home';
   static const String ARTIST_PROFILE = '/artist-profile';
   static const String EVENT_DETAILS_SCREEN = '/event-details-screen';
@@ -42,8 +42,8 @@ class Routes {
   static const String LOGIN = "/login";
 
   //ticket-booking
-  static const String TICKET_BOOKING_TIMELINES = "ticket-booking";
-  static const String TICKET_BOOKING_CONFIRMATION = "ticket-confirmation";
+  static const String TICKET_BOOKING_TIMELINES = "/ticket-booking";
+  static const String TICKET_BOOKING_CONFIRMATION = "/ticket-confirmation";
 
 
   static String getMainRoute() => MAIN_SCREEN;
@@ -74,8 +74,8 @@ class RouteFinder{
       case Routes.MORE_CONTACT: return const ContactScreen();
       case Routes.SUBMIT_YOUR_CONTENT: return const SubmitContentScreen();
       case Routes.MORE_PRIVACY_POLICY: return const PrivacyPolicyScreen();
-      case Routes.LOGIN: return const LoginScreen();
-      case Routes.SIGN_UP: return const SignUpScreen();
+      case Routes.LOGIN: return LoginScreen();
+      case Routes.SIGN_UP: return SignUpScreen();
       case Routes.TICKET_BOOKING_TIMELINES: return const TicketBookingInfoScreen();
       case Routes.TICKET_BOOKING_CONFIRMATION: return const TicketBookingConfirmationSection();
       default: return MainScreen();

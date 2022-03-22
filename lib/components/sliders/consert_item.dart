@@ -56,7 +56,7 @@ class ConcertItem extends StatelessWidget{
                   ],
                 ),
                 SizedBox(height: 8,),
-                ButtonFilled(buttonText: "Buy Ticket",width: 120,route: Routes.EVENT_DETAILS_SCREEN,),
+                ButtonFilled(checkAuthentication: true,buttonText: "Buy Ticket",width: 120,route: Routes.EVENT_DETAILS_SCREEN,),
               ],
             ),
           ),

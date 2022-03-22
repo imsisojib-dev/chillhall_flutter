@@ -1,8 +1,19 @@
+import 'package:chillhall_app/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'chillhall_app.dart';
+import 'di_container.dart' as di;
 
 Future<void> main() async{
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ChillHall());
+  await di.init();  //initializing Dependency Injection
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => di.sl<AuthProvider>()),
+      ],
+      child: const ChillHall(),
+    ),
+  );
 }

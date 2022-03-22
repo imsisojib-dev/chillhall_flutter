@@ -1,5 +1,6 @@
 import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/artist_profile/artist_profile_screen.dart';
+import 'package:chillhall_app/screens/auth/login/login_screen.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:chillhall_app/screens/home/home_screen.dart';
 import 'package:chillhall_app/screens/main/main_screen.dart';
@@ -18,6 +19,7 @@ class RouterHelper {
   static final Handler _artistProfileHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => const ArtistProfileScreen());
   static final Handler _eventDetailsScreen = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  EventDetailsScreen());
   static final Handler _movieDetailsScreenHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  const MovieDetailsScreen());
+  static final Handler _loginHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  LoginScreen());
 
   /*static Handler _languageHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) {
     return ChooseLanguageScreen(fromMenu: params['page'][0] == 'menu');
@@ -58,10 +60,11 @@ class RouterHelper {
           }
           return;
         });
-    router.define(Routes.MAIN_SCREEN, handler: _mainScreenHandler, transitionType: TransitionType.fadeIn);
-    router.define(Routes.HOME_SCREEN, handler: _homeHandler, transitionType: TransitionType.fadeIn);
-    router.define(Routes.ARTIST_PROFILE, handler: _artistProfileHandler, transitionType: TransitionType.fadeIn);
-    router.define(Routes.EVENT_DETAILS_SCREEN, handler: _eventDetailsScreen, transitionType: TransitionType.fadeIn);
-    router.define(Routes.MOVIE_DETAILS_SCREEN, handler: _eventDetailsScreen, transitionType: TransitionType.fadeIn);
+    router.define(Routes.MAIN_SCREEN, handler: _mainScreenHandler, transitionType: TransitionType.cupertino);
+    router.define(Routes.HOME_SCREEN, handler: _homeHandler, transitionType: TransitionType.cupertino);
+    router.define(Routes.ARTIST_PROFILE, handler: _artistProfileHandler, transitionType: TransitionType.cupertino);
+    router.define(Routes.EVENT_DETAILS_SCREEN, handler: _eventDetailsScreen, transitionType: TransitionType.cupertino);
+    router.define(Routes.MOVIE_DETAILS_SCREEN, handler: _eventDetailsScreen, transitionType: TransitionType.cupertino);
+    router.define(Routes.LOGIN, handler: _loginHandler,transitionType: TransitionType.cupertino);
   }
 }

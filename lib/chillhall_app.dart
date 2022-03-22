@@ -31,7 +31,7 @@ class _ChillHallState extends State<ChillHall>{
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: AppStrings.APP_NAME,
-      initialRoute: Routes.getMainRoute(),
+      initialRoute: Routes.LOGIN,
       onGenerateRoute: RouterHelper.router.generator,
       theme: DarkTheme.buildAppDarkTheme(),
     );
