@@ -1,4 +1,5 @@
 import 'package:chillhall_app/providers/auth_provider.dart';
+import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,7 @@ Future<void> main() async{
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => di.sl<AuthProvider>()),
+        ChangeNotifierProvider(create: (context) => di.sl<SliderProvider>()),
       ],
       child: const ChillHall(),
     ),

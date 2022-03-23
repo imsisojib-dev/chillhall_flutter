@@ -15,17 +15,17 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
-class LoginScreen extends StatelessWidget{
-  LoginScreen({Key? key}) : super(key: key);
 
+class LoginScreen extends StatelessWidget {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+
+  LoginScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer<AuthProvider>(
-        builder: (_,authProvider,child)=>SafeArea(
+      body: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
@@ -62,45 +62,56 @@ class LoginScreen extends StatelessWidget{
                         ],
                       ),
                       SizedBox(height: 32,),
-                      BasicTextField(controller: _emailController,tittleText: "Email or Phone Number",hintText: "johndoe@gmail.com",),
+                      BasicTextField(
+                        controller: _emailController,
+                        tittleText: "Email or Phone Number",
+                        hintText: "johndoe@gmail.com",
+                      ),
                       SizedBox(height: 16,),
-                      BasicTextField(controller: _passwordController,tittleText: "Password",hintText: "Password",isPassword: true,),
+                      BasicTextField(
+                        controller: _passwordController,
+                        tittleText: "Password",
+                        hintText: "Password",
+                        isPassword: true,
+                      ),
                       SizedBox(height: 4,),
                       Align(alignment: Alignment.topRight,child: InkWell(onTap: (){
 
                       },child: Text("Forget password?",style: TextDecorations.getNormalTextStyle(context,fontSize: 12.0),)),),
                       SizedBox(height: 24,),
-                      !authProvider.loginLoading?ButtonFilled(
-                        buttonText: "Sign in",
-                        width: MediaQuery.of(context).size.width,height: 40,
-                        checkAuthentication: false,
-                        function: (){
+                      Consumer<AuthProvider>(
+                        builder: (_,authProvider,child)=>!authProvider.loginLoading?ButtonFilled(
+                          buttonText: "Sign in",
+                          width: MediaQuery.of(context).size.width,height: 40,
+                          checkAuthentication: false,
+                          function: (){
 
-                          if(_emailController.value.toString().isEmpty){
-                            Fluttertoast.showToast(msg: "Email can't be empty.");
-                            return;
-                          }
-                          if(_passwordController.value.toString().isEmpty){
-                            Fluttertoast.showToast(msg: "Password can't be empty.");
-                            return;
-                          }
-
-                          authProvider.login(
-                              LoginModel(
-                                  email: _emailController.value.toString(),
-                                  password: _passwordController.value.toString()
-                              )
-                          ).then((value) {
-                            ResponseMap apiResult = value as ResponseMap;
-                            if(apiResult.message=="1" ||apiResult.message==1){
-                              Fluttertoast.showToast(msg: "Login Successful.");
-                              Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
-                            }else{
-                              Fluttertoast.showToast(msg: "Login is unsuccessful.");
+                            if(_emailController.text.trim().isEmpty){
+                              Fluttertoast.showToast(msg: "Email can't be empty.");
+                              return;
                             }
-                          });
-                        },
-                      ):Center(child: CircularProgressIndicator()),
+                            if(_passwordController.text.trim().isEmpty){
+                              Fluttertoast.showToast(msg: "Password can't be empty.");
+                              return;
+                            }
+
+                            authProvider.login(
+                                LoginModel(
+                                    email: _emailController.text.trim(),
+                                    password: _passwordController.text.trim()
+                                )
+                            ).then((value) {
+                              ResponseMap apiResult = value as ResponseMap;
+                              if(apiResult.message=="1" ||apiResult.message==1){
+                                Fluttertoast.showToast(msg: "Login Successful.");
+                                Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
+                              }else{
+                                Fluttertoast.showToast(msg: "Login is unsuccessful.");
+                              }
+                            });
+                          },
+                        ):Center(child: CircularProgressIndicator()),
+                      ),
                       SizedBox(height: 24,),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -129,8 +140,6 @@ class LoginScreen extends StatelessWidget{
             ],
           ),
         ),
-      )
     );
   }
-
 }

@@ -76,24 +76,24 @@ class SignUpScreen extends StatelessWidget{
                         width: MediaQuery.of(context).size.width,
                         height: 40,
                         function: (){
-                          if(_nameController.value.toString().isEmpty){
+                          if(_nameController.text.toString().isEmpty){
                             Fluttertoast.showToast(msg: "Name can't be empty.");
                             return;
                           }
-                          if(_emailController.value.toString().isEmpty){
+                          if(_emailController.text.toString().isEmpty){
                             Fluttertoast.showToast(msg: "Email can't be empty.");
                             return;
                           }
-                          if(_passwordController.value.toString().isEmpty){
+                          if(_passwordController.text.toString().isEmpty){
                             Fluttertoast.showToast(msg: "Password can't be empty.");
                             return;
                           }
 
                           authProvider.register(
                               SignUpModel(
-                                name: _nameController.value.toString(),
-                                email: _emailController.value.toString(),
-                                password: _passwordController.value.toString()
+                                name: _nameController.text.toString(),
+                                email: _emailController.text.toString(),
+                                password: _passwordController.text.toString()
                               )
                           ).then((value) {
                             ResponseMap apiResult = value as ResponseMap;

@@ -2,9 +2,10 @@ import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
 
-class BasicTextField extends StatefulWidget{
+class BasicTextField extends StatefulHookWidget{
 
   final String? hintText;
   final String? tittleText;
@@ -45,6 +46,11 @@ class _BasicTextFieldState extends State<BasicTextField>{
   Color enableBorderColor;
   _BasicTextFieldState({this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPassword,required this.isPasswordVisible,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
 
+  @override
+  void dispose() {
+    //controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +90,9 @@ class _BasicTextFieldState extends State<BasicTextField>{
               ],
             )),
         TextField(
-          onChanged: (value){
+          /*onChanged: (value){
             if(onChanged != null) onChanged!(value);
-          },
+          },*/
           obscureText: isPassword && !isPasswordVisible,
           controller: controller,
           keyboardType: inputType,

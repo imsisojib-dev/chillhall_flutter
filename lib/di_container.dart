@@ -1,5 +1,7 @@
 import 'package:chillhall_app/providers/auth_provider.dart';
+import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:chillhall_app/repositories/auth_repository.dart';
+import 'package:chillhall_app/repositories/slider_repository.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,8 +15,10 @@ Future<void> init() async {
 
   //repositories
   sl.registerFactory(() => AuthRepository());
+  sl.registerFactory(() => SliderRepository());
 
   // Providers
   sl.registerFactory(() => AuthProvider(authRepository: sl(),sharedPreferences: sl()));
+  sl.registerFactory(() => SliderProvider(sliderRepository: sl(),));
 
 }

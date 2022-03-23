@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:chillhall_app/model/response_map.dart';
 import 'package:chillhall_app/model/login_model.dart';
 import 'package:chillhall_app/model/signup_model.dart';
@@ -9,7 +11,7 @@ import 'package:http/http.dart' as http;
 class AuthRepository{
 
   Future<ResponseMap> signup(SignUpModel model) async {
-    Response response = await http.post(ApiRepository.registrionUrl,body: model.toJson());
+    Response response = await http.post(ApiRepository.convertToUri(ApiRepository.register),body: model.toJson());
     if(response.statusCode==200){
       return ResponseMap.fromString(response.body);
     }else{
@@ -18,7 +20,11 @@ class AuthRepository{
   }
 
   Future<ResponseMap> login(LoginModel model) async {
-    Response response = await http.post(ApiRepository.loginUrl,body: model.toJson());
+    print(model.toJson());
+    var headers = {
+      "Content-Type": "application/json",
+    };
+    Response response = await http.post(ApiRepository.convertToUri(ApiRepository.login),body: json.encode(model.toJson()),headers: headers);
     if(response.statusCode==200){
       return ResponseMap.fromString(response.body);
     }else{

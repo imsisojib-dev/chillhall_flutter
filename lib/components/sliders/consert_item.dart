@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/resources/images.dart';
@@ -12,15 +13,21 @@ class ConcertItem extends StatelessWidget{
   final String? concertDate;
   final String? concertTime;
   final String? concertFee;
+  final String? imageLink;
 
-  const ConcertItem({Key? key,this.concertTittle,this.concertDate,this.concertFee,this.concertTime}) : super(key: key);
+  const ConcertItem({Key? key,this.concertTittle,this.concertDate,this.concertFee,this.concertTime, this.imageLink}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 330,
       decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(AppImages.consertSlider),fit: BoxFit.cover)
+          image: DecorationImage(
+              image: CachedNetworkImageProvider(
+                imageLink??"",
+              ),
+              fit: BoxFit.contain,
+          )
       ),
       child: Stack(
         children: [
@@ -56,7 +63,12 @@ class ConcertItem extends StatelessWidget{
                   ],
                 ),
                 SizedBox(height: 8,),
-                ButtonFilled(checkAuthentication: true,buttonText: "Buy Ticket",width: 120,route: Routes.EVENT_DETAILS_SCREEN,),
+                ButtonFilled(
+                  checkAuthentication: true,
+                  buttonText: "Buy Ticket",
+                  width: 120,
+                  route: Routes.EVENT_DETAILS_SCREEN,
+                ),
               ],
             ),
           ),
