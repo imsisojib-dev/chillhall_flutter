@@ -12,6 +12,10 @@ class ApiRepository{
   //tickets
   static const String home_sliders = "/ticket/home/sliders";
 
+  //events
+  static const String upcoming_events = "/ticket/home/upcoming-events";
+  static const String all_events = "/ticket/home/all-events";
+
   //method
   static Uri convertToUri(String endPoint){
     return Uri.parse(baseUrl+endPoint);
