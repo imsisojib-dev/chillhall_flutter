@@ -1,31 +1,32 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/resources/images.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class CircularImageView extends StatelessWidget{
   ImageTypeEnum imageTypeEnum;
   dynamic image;
-  dynamic radius;
-  dynamic height;
-  dynamic width;
-  dynamic borderHeight;
+  double radius;
+  double height;
+  double width;
+  double borderHeight;
   dynamic borderColor;
 
-  double fixedHeight = 150.0;
 
-  CircularImageView({Key? key, required this.imageTypeEnum, required this.image, this.radius,this.height,this.width,this.borderColor,this.borderHeight}) : super(key: key);
+  CircularImageView({Key? key, required this.imageTypeEnum, required this.image, this.radius=100,this.height=120,this.width=120,this.borderColor,this.borderHeight=2}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(radius??200.0),
+      borderRadius: BorderRadius.circular(radius),
       child: Container(
         color: borderColor??AppColors.black900Alpha020,
-        padding: EdgeInsets.all(borderHeight??4.0),
+        padding: EdgeInsets.all(borderHeight),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(radius??200.0),
+          borderRadius: BorderRadius.circular(radius),
           child: loadImage(),
         ),
       ),
@@ -33,10 +34,20 @@ class CircularImageView extends StatelessWidget{
   }
 
   Widget loadImage(){
-    if(imageTypeEnum==ImageTypeEnum.network) return Image.network(image,height: height??fixedHeight,width: width??fixedHeight,fit: BoxFit.fill);
-    if(imageTypeEnum==ImageTypeEnum.file) return Image.file(image,height: height??fixedHeight,width: width??fixedHeight,fit: BoxFit.fill);
-    if(imageTypeEnum==ImageTypeEnum.asset) return Image.asset(image,height: height??fixedHeight,width: width??fixedHeight,fit: BoxFit.fill,);
-    return Image.asset(AppImages.placeholder,height: height??fixedHeight,width: width??fixedHeight,fit: BoxFit.fill);
+    //if(imageTypeEnum==ImageTypeEnum.network) return Image.network(image,height: height??fixedHeight,width: width??fixedHeight,fit: BoxFit.fill);
+    if(imageTypeEnum==ImageTypeEnum.file) return Image.file(image,height: height,width: width,fit: BoxFit.fill);
+    if(imageTypeEnum==ImageTypeEnum.asset) return Image.asset(image,height: height,width: width,fit: BoxFit.fill,);
+    if(imageTypeEnum==ImageTypeEnum.network) {
+      return CachedNetworkImage(
+      imageUrl: image,
+      placeholder: (context, url) => Center(child: CircularProgressIndicator()),
+      errorWidget: (context, url, error) => Icon(Icons.error),
+        height: height,
+        width: width,
+        fit: BoxFit.fill,
+    );
+    }
+    return Image.asset(AppImages.placeholder,height: height,width: width,fit: BoxFit.fill);
   }
 
 }

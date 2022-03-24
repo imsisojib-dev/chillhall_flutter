@@ -32,11 +32,4 @@ class TopArtistSection extends StatelessWidget{
     );
   }
 
-  static const List<Widget> _sliderItems = [
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-  ];
-
 }

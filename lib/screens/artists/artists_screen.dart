@@ -15,7 +15,7 @@ class ArtistsScreen extends StatelessWidget{
           const SliverToBoxAdapter(child: ChillHallAppBar(),),
           const SliverToBoxAdapter(
             child: Padding(padding: EdgeInsets.fromLTRB(16, 16, 16, 8),child: HeadLine(tittleText: "Hire an Artist",)),),
-          SliverGrid(
+          /*SliverGrid(
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
                 childAspectRatio: .6,
@@ -26,21 +26,11 @@ class ArtistsScreen extends StatelessWidget{
               },
               childCount: _sliderItems.length,
             ),
-          ),
+          ),*/
         ],
       ),
     );
   }
 
-  static const List<Widget> _sliderItems = [
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-    ArtistProfileItem(),
-  ];
 
 }

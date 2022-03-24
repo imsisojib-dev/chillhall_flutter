@@ -9,7 +9,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ArtistProfileItem extends StatelessWidget{
-  const ArtistProfileItem({Key? key}) : super(key: key);
+  final String? artistName;
+  final String? artistType;
+  final String? heartNo;
+  final ImageTypeEnum imageType;
+  final dynamic image;
+  const ArtistProfileItem({Key? key, this.artistName, this.artistType, this.heartNo,required this.imageType,required this.image}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,20 +24,26 @@ class ArtistProfileItem extends StatelessWidget{
         width: 200,
         padding: EdgeInsets.all(8),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircularImageView(imageTypeEnum: ImageTypeEnum.asset, image: AppImages.consertSlider),
-            Text("Nirmal Chowdhury",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),textAlign: TextAlign.center,),
-            Text("Singer USA",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            CircularImageView(imageTypeEnum: imageType, image: image,),
+            Column(
               children: [
-                Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
-                Text("150,216",style: Theme.of(context).textTheme.bodyText2),
+                SizedBox(
+                  child:Text(artistName??"",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),textAlign: TextAlign.center,maxLines: 2,),
+                ),
+                Text(artistType??"",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),maxLines: 1,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
+                    Text(heartNo??"",style: Theme.of(context).textTheme.bodyText2),
+                  ],
+                ),
+                SizedBox(height: 8,),
               ],
             ),
-            SizedBox(height: 8,),
             ButtonFilled(buttonText: "Visit Profile",buttonColor: Theme.of(context).primaryColorDark,width: 180,route: Routes.ARTIST_PROFILE,),
           ],
         ),

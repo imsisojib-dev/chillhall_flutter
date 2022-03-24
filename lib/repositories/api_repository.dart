@@ -6,6 +6,9 @@ class ApiRepository{
   static const String register = "/auth/register";
   static const String login = "/auth/login";
 
+  //artist
+  static const String artist_list = "/ticket/home/all-artists";
+
   //tickets
   static const String home_sliders = "/ticket/home/sliders";
 
