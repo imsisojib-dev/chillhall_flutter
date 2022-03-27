@@ -18,15 +18,18 @@ class BasicTextField extends StatefulHookWidget{
   final bool isDate;
   final bool isMandatoryField;
   final Color enableBorderColor;
+  final double height;
+  final bool isExpand;
+  ///use isExpand=false, in Password or email fields, where sized can't be updated.
   ///Reason to make this component: basically we need textfield with tittle. so here it is.
   ///tittleText: if it is null, then tittle won't be shown.
   ///isPassword is false by default
   ///isPasswordVisible is false by default
-  BasicTextField({Key? key, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isPassword=false,this.isMandatoryField=false,this.isPasswordVisible=false,this.enableBorderColor=AppColors.white10,this.isDate=false}) : super(key: key);
+  BasicTextField({Key? key,this.isExpand = true,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isPassword=false,this.isMandatoryField=false,this.isPasswordVisible=false,this.enableBorderColor=AppColors.white10,this.isDate=false}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
-    return _BasicTextFieldState(tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged,isPassword: isPassword,isPasswordVisible: isPasswordVisible, enableBorderColor: enableBorderColor, isDate: isDate, isMandatoryField: isMandatoryField);
+    return _BasicTextFieldState(isExpand: isExpand,height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged,isPassword: isPassword,isPasswordVisible: isPasswordVisible, enableBorderColor: enableBorderColor, isDate: isDate, isMandatoryField: isMandatoryField);
   }
 
 }
@@ -44,7 +47,9 @@ class _BasicTextFieldState extends State<BasicTextField>{
   bool isDate;
   bool isMandatoryField;
   Color enableBorderColor;
-  _BasicTextFieldState({this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPassword,required this.isPasswordVisible,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
+  double height;
+  bool isExpand;
+  _BasicTextFieldState({required this.isExpand,required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPassword,required this.isPasswordVisible,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
 
   @override
   void dispose() {
@@ -89,39 +94,46 @@ class _BasicTextFieldState extends State<BasicTextField>{
                 const SizedBox(height: 6,),
               ],
             )),
-        TextField(
-          /*onChanged: (value){
-            if(onChanged != null) onChanged!(value);
-          },*/
-          obscureText: isPassword && !isPasswordVisible,
-          controller: controller,
-          keyboardType: inputType,
-          decoration: InputDecoration(
-            suffixIcon: isDate?InkWell(onTap: (){
-                //showDatePicker(context);
-            },child: Icon(Icons.calendar_today,color: AppColors.red400,)):null,
-            contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-            isDense: true,
-            enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(
-                  color: enableBorderColor,
-                ),
-                borderRadius: BorderRadius.circular(4)
-            ),
-            border: OutlineInputBorder(
-                borderSide: BorderSide(
-                    width: 1,
+        SizedBox(
+          height: isExpand?height:40,
+          child: TextField(
+            /*onChanged: (value){
+              if(onChanged != null) onChanged!(value);
+            },*/
+            expands: isExpand,
+            scrollPhysics: const BouncingScrollPhysics(),
+            maxLines: isExpand?null:1,
+            maxLength: null,
+            obscureText: isPassword && !isPasswordVisible,
+            controller: controller,
+            keyboardType: inputType,
+            decoration: InputDecoration(
+              suffixIcon: isDate?InkWell(onTap: (){
+                  //showDatePicker(context);
+              },child: Icon(Icons.calendar_today,color: AppColors.red400,)):null,
+              contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+              isDense: true,
+              enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
                     color: enableBorderColor,
-                    style: BorderStyle.solid
-                ),
-                borderRadius: BorderRadius.circular(4)
-            ),
-            hintText: hintText,
-            hintStyle: TextStyle(
-                color: AppColors.white25,
-              fontSize: 13,
-            ),
+                  ),
+                  borderRadius: BorderRadius.circular(4)
+              ),
+              border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                      width: 1,
+                      color: enableBorderColor,
+                      style: BorderStyle.solid
+                  ),
+                  borderRadius: BorderRadius.circular(4)
+              ),
+              hintText: hintText,
+              hintStyle: TextStyle(
+                  color: AppColors.white25,
+                fontSize: 13,
+              ),
 
+            ),
           ),
         ),
       ],
