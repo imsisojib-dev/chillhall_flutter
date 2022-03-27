@@ -1,6 +1,8 @@
 import 'package:chillhall_app/components/appbar/chillhall_appbar.dart';
+import 'package:chillhall_app/components/basic_dropdownmenubutton.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/components/buttons/button_with_tittle.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
 import 'package:chillhall_app/components/listitems/benefits_item.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
@@ -33,11 +35,25 @@ class CreateScreen extends StatelessWidget{
                   SizedBox(height: 8,),
                   BasicTextField(tittleText: "Last Name",hintText: "Last Name",isMandatoryField: true,),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Artist Category",hintText: "select",isMandatoryField: true,),
+                  BasicDropdownMenuButton(
+                    tittleText: "Artist Category",
+                    hintText: "select",
+                    isMandatoryField: true,),
                   SizedBox(height: 8,),
                   BasicTextField(tittleText: "Interest",hintText: "Interest",isMandatoryField: true,),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Country",hintText: "Bio",isMandatoryField: true,),
+                  BasicDropdownMenuButton(
+                    tittleText: "Country",
+                    hintText: "select",
+                    isMandatoryField: true,
+                  ),
+                  SizedBox(height: 8,),
+                  BasicTextField(
+                    height: 150,
+                    tittleText: "Bio",
+                    hintText: "write here...",
+                    isMandatoryField: true,
+                  ),
                   SizedBox(height: 16,),
 
                   Row(
@@ -70,11 +86,33 @@ class CreateScreen extends StatelessWidget{
                   BasicTextField(tittleText: "Youtube Link",hintText: "Youtube Link of promo video",),
 
                   SizedBox(height: 16,),
-                  BasicTextField(tittleText: "Profile Photo",additionalTittleText: "(150*150)",hintText: "upload file...",isMandatoryField: true,),
+                  ButtonWithTittle(
+                    tittleText: "Profile Photo",
+                    additionalTittleText: "(150*150)",
+                    hintText: "upload file...",
+                    isMandatoryField: true,
+                    buttonText: "upload file...",
+                    buttonColor: Theme.of(context).primaryColor,
+                    width: MediaQuery.of(context).size.width,
+                    height: 50,
+                  ),
                   SizedBox(height: 16,),
-                  BasicTextField(tittleText: "Cover Photo",additionalTittleText: "(1252*320)",hintText: "upload file...",isMandatoryField: true,),
+                  ButtonWithTittle(
+                    tittleText: "Cover Photo",
+                    additionalTittleText: "(1252*320)",
+                    hintText: "upload file...",
+                    isMandatoryField: true,
+                    buttonText: "upload file...",
+                    buttonColor: Theme.of(context).primaryColor,
+                    width: MediaQuery.of(context).size.width,
+                    height: 50,
+                  ),
                   SizedBox(height: 24,),
-                  ButtonFilled(buttonText: "I'm Interested",width: MediaQuery.of(context).size.width,),
+                  ButtonFilled(
+                    buttonText: "I'm Interested",
+                    height: 50,
+                    width: MediaQuery.of(context).size.width,
+                  ),
                   SizedBox(height: 40,),
 
 
