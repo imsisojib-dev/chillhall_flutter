@@ -66,6 +66,7 @@ class LoginScreen extends StatelessWidget {
                         controller: _emailController,
                         tittleText: "Email or Phone Number",
                         hintText: "johndoe@gmail.com",
+                        isExpand: false,
                       ),
                       SizedBox(height: 16,),
                       BasicTextField(
@@ -73,6 +74,7 @@ class LoginScreen extends StatelessWidget {
                         tittleText: "Password",
                         hintText: "Password",
                         isPassword: true,
+                        isExpand: false,
                       ),
                       SizedBox(height: 4,),
                       Align(alignment: Alignment.topRight,child: InkWell(onTap: (){
