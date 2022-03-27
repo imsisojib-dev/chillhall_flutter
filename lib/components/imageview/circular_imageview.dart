@@ -15,7 +15,7 @@ class CircularImageView extends StatelessWidget{
   dynamic borderColor;
 
 
-  CircularImageView({Key? key, required this.imageTypeEnum, required this.image, this.radius=100,this.height=120,this.width=120,this.borderColor,this.borderHeight=2}) : super(key: key);
+  CircularImageView({Key? key, required this.imageTypeEnum, required this.image, this.radius=100,this.height=120,this.width=120,this.borderColor,this.borderHeight=6}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +23,11 @@ class CircularImageView extends StatelessWidget{
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: Container(
-        color: borderColor??AppColors.black900Alpha020,
-        padding: EdgeInsets.all(borderHeight),
+        decoration: BoxDecoration(
+          color: borderColor??AppColors.black900Alpha020,
+          border: Border.all(width: borderHeight,color: Colors.transparent),
+        ),
+        //padding: EdgeInsets.all(borderHeight),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radius),
           child: loadImage(),
