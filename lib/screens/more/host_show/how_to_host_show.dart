@@ -1,15 +1,14 @@
 import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
+import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:chillhall_app/resources/images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:provider/provider.dart';
 
 class HostShowScreen extends StatelessWidget{
   const HostShowScreen({Key? key}) : super(key: key);
-
-  final String demoText = """Lorem ipsum dolor sit amet, consectetur adipiscing elit. Venenatis habitasse ut dui dictum morbi amet eget. Tempus purus morbi feugiat proin. Est vivamus massa posuere commodo in tortor nunc faucibus mattis. Cras eu nec vitae facilisis nisi id ut nisi, vel. Tellus ultrices ac congue amet at vel turpis lacus. Sollicitudin aliquet bibendum tincidunt in mi feugiat. Arcu, sit sit in in diam. Posuere molestie habitant turpis venenatis facilisi sollicitudin. Id commodo varius fringilla commodo.
-
-Ornare mattis aliquet convallis vestibulum nunc. Adipiscing pharetra neque pretium in arcu nec. Vel elementum diam quam faucibus. Dolor vitae risus, ultricies porttitor viverra vel vel egestas. Morbi viverra nisl quis rhoncus, in sit maecenas varius scelerisque""";
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +28,14 @@ Ornare mattis aliquet convallis vestibulum nunc. Adipiscing pharetra neque preti
                     ],
                   ),
                   SizedBox(height: 16,),
-                  Text(demoText),
+                  Consumer<AppInfoProvider>(
+                    builder:(_,appInfoProvider, child) =>Container(
+                      padding: EdgeInsets.all(16),
+                      child: appInfoProvider.appInfos.length>0?Html(
+                        data: appInfoProvider.appInfos[0].howToHostShows,
+                      ):Center(child: CircularProgressIndicator(),),
+                    ),
+                  ),
                 ],
               ),
             ),

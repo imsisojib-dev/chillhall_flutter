@@ -1,15 +1,17 @@
 import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:chillhall_app/resources/images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:provider/provider.dart';
 
 class FindTicketScreen extends StatelessWidget{
   const FindTicketScreen({Key? key}) : super(key: key);
 
-  final String demoText = """Don't Worry! We are here for you. Just select the show for which you bought tickets and enter the EMail Address or Phone number you used while buying your tickets and hit the submit button. All the tokens will be sent to the provided mail address & whatsapp once again.""";
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,13 @@ class FindTicketScreen extends StatelessWidget{
               padding: EdgeInsets.all(16),
               child: Column(
                 children: [
-                  Text(demoText),
+                  Consumer<AppInfoProvider>(
+                    builder:(_,appInfoProvider, child) =>Container(
+                      padding: EdgeInsets.all(16),
+                      child: appInfoProvider.appInfos.length>0?Html(
+                        data: appInfoProvider.appInfos[0].findMyTokenText,
+                      ):Container(),),
+                  ),
                   SizedBox(height: 24,),
                   BasicTextField(tittleText: "Select Your Event",hintText: "select..",),
                   SizedBox(height: 16,),

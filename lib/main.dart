@@ -1,3 +1,4 @@
+import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:chillhall_app/providers/artist_provider.dart';
 import 'package:chillhall_app/providers/auth_provider.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
@@ -18,6 +19,7 @@ Future<void> main() async{
         ChangeNotifierProvider(create: (context) => di.sl<SliderProvider>()),
         ChangeNotifierProvider(create: (context) => di.sl<ArtistProvider>()),
         ChangeNotifierProvider(create: (context) => di.sl<EventProvider>()),
+        ChangeNotifierProvider(create: (context) => di.sl<AppInfoProvider>()),
       ],
       child: const ChillHall(),
     ),

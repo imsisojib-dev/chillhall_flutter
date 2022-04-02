@@ -16,6 +16,9 @@ class ApiRepository{
   static const String upcoming_events = "/ticket/home/upcoming-events";
   static const String all_events = "/ticket/home/all-events";
 
+  //get-info
+  static const String getInfo = "/ticket/home/getinfo";
+
   //method
   static Uri convertToUri(String endPoint){
     return Uri.parse(baseUrl+endPoint);
