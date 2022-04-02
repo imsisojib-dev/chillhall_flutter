@@ -2,10 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class ArtistCoverPhoto extends StatelessWidget{
+class CoverPhoto extends StatelessWidget{
   final String imageUrl;
   final double height;
-  const ArtistCoverPhoto({Key? key,required this.imageUrl, this.height=250}) : super(key: key);
+  final BoxFit fit;
+  const CoverPhoto({Key? key,required this.imageUrl, this.height=250, this.fit=BoxFit.cover}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class ArtistCoverPhoto extends StatelessWidget{
       errorWidget: (context, url, error) => Icon(Icons.error),
       height: height,
       width: MediaQuery.of(context).size.width,
-      fit: BoxFit.fill,
+      fit: fit,
     );
   }
 }

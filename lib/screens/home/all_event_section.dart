@@ -4,7 +4,9 @@ import 'package:chillhall_app/components/listitems/artist_profile_item.dart';
 import 'package:chillhall_app/components/listitems/event_item.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
+import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
 class AllEventSection extends StatelessWidget{
@@ -27,6 +29,14 @@ class AllEventSection extends StatelessWidget{
                   eventName: eventProvider.allEvents[index].eventTitle,
                   artists: eventProvider.allEvents[index].artistName,
                   eventImageLink: ApiRepository.imageBaseUrl+"${eventProvider.allEvents[index].eventImage}",
+                  function: (){
+                    pushNewScreen(
+                      context,
+                      screen: EventDetailsScreen(
+                        eventModel: eventProvider.upComingEventList[index],
+                      ),
+                    );
+                  },
                 );
               },
                 itemCount: eventProvider.allEvents.length,

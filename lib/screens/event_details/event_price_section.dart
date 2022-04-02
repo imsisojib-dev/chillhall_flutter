@@ -3,11 +3,14 @@ import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 class EventPriceSection extends StatelessWidget{
   final String? tittle;
-  final List<Widget> widgetList;
-  EventPriceSection({Key? key, this.tittle, required this.widgetList}) : super(key: key);
+  final String? htmlData;
+  //final List<Widget> widgetList;
+  EventPriceSection({Key? key, this.tittle, this.htmlData}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +27,15 @@ class EventPriceSection extends StatelessWidget{
             ],
           ),
           SizedBox(height: 8,),
-          Container(
+          /*Container(
             color: Theme.of(context).primaryColor,
             child: Column(
               children: widgetList,
             ),
-          ),
+          ),*/
+          HtmlWidget(
+            htmlData??"",
+          )
         ],
       )
     );

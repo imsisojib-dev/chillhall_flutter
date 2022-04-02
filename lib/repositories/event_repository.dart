@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:chillhall_app/model/Event_model.dart';
+import 'package:chillhall_app/model/event_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 

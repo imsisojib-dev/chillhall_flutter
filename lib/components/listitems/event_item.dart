@@ -11,7 +11,8 @@ class EventItem extends StatelessWidget{
   final String? eventName;
   final String? artists;
   final String? eventImageLink;
-  const EventItem({Key? key, this.eventCategory, this.eventName, this.artists, this.eventImageLink}) : super(key: key);
+  final Function? function;
+  const EventItem({Key? key, this.eventCategory, this.eventName, this.artists, this.eventImageLink, this.function}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +61,13 @@ class EventItem extends StatelessWidget{
               ),
               Column(
                 children: [
-                  ButtonStroke(route: Routes.EVENT_DETAILS_SCREEN,buttonText: "Buy Ticket",buttonColor: Theme.of(context).primaryColorDark,width: 180,buttonTextStyle: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),),
+                  ButtonStroke(
+                    function: function,
+                    buttonText: "Buy Ticket",
+                    buttonColor: Theme.of(context).primaryColorDark,
+                    width: 180,
+                    buttonTextStyle: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),
+                  ),
                   SizedBox(height: 8,),
                 ],
               )

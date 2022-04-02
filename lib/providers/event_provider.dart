@@ -1,4 +1,4 @@
-import 'package:chillhall_app/model/Event_model.dart';
+import 'package:chillhall_app/model/event_model.dart';
 import 'package:chillhall_app/repositories/event_repository.dart';
 import 'package:flutter/cupertino.dart';
 

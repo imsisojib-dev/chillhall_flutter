@@ -1,6 +1,6 @@
 import 'package:chillhall_app/components/appbar/basic_appbar.dart';
 import 'package:chillhall_app/components/html_paragraph_text.dart';
-import 'package:chillhall_app/components/imageview/artist_cover_photo.dart';
+import 'package:chillhall_app/components/imageview/cover_photo.dart';
 import 'package:chillhall_app/components/imageview/circular_imageview.dart';
 import 'package:chillhall_app/components/sliders/artist_profile_slider.dart';
 import 'package:chillhall_app/model/artist_model.dart';
@@ -33,7 +33,7 @@ class ArtistProfileScreen extends StatelessWidget{
             child: Stack(
               children: [
                 //ArtistProfileSlider(),
-                ArtistCoverPhoto(imageUrl: ApiRepository.imageBaseUrl+"${artistModel?.coverImage}"),
+                CoverPhoto(imageUrl: ApiRepository.imageBaseUrl+"${artistModel?.coverImage}"),
                 Positioned(
                   bottom: 0,
                     left: 20,

@@ -14,8 +14,9 @@ class ConcertItem extends StatelessWidget{
   final String? concertTime;
   final String? concertFee;
   final String? imageLink;
+  final Function? function;
 
-  const ConcertItem({Key? key,this.concertTittle,this.concertDate,this.concertFee,this.concertTime, this.imageLink}) : super(key: key);
+  const ConcertItem({Key? key,this.concertTittle,this.concertDate,this.concertFee,this.concertTime, this.imageLink, this.function}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +65,9 @@ class ConcertItem extends StatelessWidget{
                 ),
                 SizedBox(height: 8,),
                 ButtonFilled(
-                  checkAuthentication: true,
                   buttonText: "Buy Ticket",
                   width: 120,
-                  route: Routes.EVENT_DETAILS_SCREEN,
+                  function: function,
                 ),
               ],
             ),

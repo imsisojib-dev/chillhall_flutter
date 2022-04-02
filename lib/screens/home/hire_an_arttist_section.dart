@@ -37,7 +37,9 @@ class HireAnArtistSection extends StatelessWidget{
                     function: (){
                       pushNewScreen(
                           context,
-                          screen: ArtistProfileScreen(artistModel: artistProvider.artistList[index],));
+                          screen: ArtistProfileScreen(
+                            artistModel: artistProvider.artistList[index],
+                          ));
                     },
                   );
                 },

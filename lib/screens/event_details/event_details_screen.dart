@@ -1,9 +1,14 @@
 import 'package:chillhall_app/components/appbar/basic_appbar.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/components/buttons/button_stroke.dart';
+import 'package:chillhall_app/components/html_paragraph_text.dart';
 import 'package:chillhall_app/components/imageview/circular_imageview.dart';
+import 'package:chillhall_app/components/imageview/cover_photo.dart';
 import 'package:chillhall_app/components/row_item.dart';
 import 'package:chillhall_app/components/sliders/artist_profile_slider.dart';
+import 'package:chillhall_app/model/event_model.dart';
+import 'package:chillhall_app/model/slider_model.dart';
+import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/home/consert_slider.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
@@ -16,11 +21,12 @@ import 'package:chillhall_app/screens/home/hire_an_arttist_section.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../components/paragraph_section.dart';
 
 class EventDetailsScreen extends StatelessWidget{
-  EventDetailsScreen({Key? key}) : super(key: key);
+  final EventModel? eventModel;
+  const EventDetailsScreen({Key? key, this.eventModel}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,33 +34,62 @@ class EventDetailsScreen extends StatelessWidget{
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(child: BasicAppBar(),),
-          SliverToBoxAdapter(child: Container(
-            color: Theme.of(context).primaryColor,
-            height: 350,
-            child: Image.asset(AppImages.eventImage,fit: BoxFit.cover,),
-          ),),
-          SliverToBoxAdapter(child: ParagraphSection(tittleText: "Gane Gane Miluk Pran",descriptionText: "Artist: Ruponti Chakroboty, Sirum Monia, Akash Vogle and More",padding: EdgeInsets.all(16),tittleTextStyle: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),),),
-          SliverToBoxAdapter(child: ParagraphSection(tittleText: "Description",descriptionText: AppStrings.demoText,padding: EdgeInsets.all(16),tittleTextStyle: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),),),
+          SliverToBoxAdapter(
+            child: CoverPhoto(
+              imageUrl: ApiRepository.imageBaseUrl+"${eventModel?.image}",
+              height: 350.h,
+            ),),
+          SliverToBoxAdapter(
+            child: HtmlParagraphText(
+              tittleText: eventModel?.eventTitle,
+              htmlText: eventModel?.artistName,
+              padding: EdgeInsets.all(16),
+              tittleTextStyle: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: HtmlParagraphText(
+              tittleText: "Description",
+              htmlText: eventModel?.eventDescription,
+              padding: EdgeInsets.all(16),
+              tittleTextStyle: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),
+            ),
+          ),
           SliverToBoxAdapter(child: Container(
             color: Theme.of(context).primaryColor,
             padding: EdgeInsets.all(16),
             child:  Row(
               children: [
                 Expanded(
-                  child: ButtonStroke(buttonText: "Donate",buttonColor: Theme.of(context).primaryColor,buttonTextStyle: TextStyle(color: AppColors.red400),),
+                  child: ButtonStroke(
+                    buttonText: "Donate",
+                    buttonColor: Theme.of(context).primaryColor,
+                    buttonTextStyle: TextStyle(color: AppColors.red400),
+                  ),
                   flex: 1,
                 ),
                 SizedBox(width: 8,),
                 Expanded(
-                  child: ButtonFilled(buttonText: "Buy Ticket",withNavBar: false,),
-                  //child: ButtonFilled(buttonText: "Buy Ticket",route: Routes.TICKET_BOOKING_TIMELINES,withNavBar: false,),
+                  child: ButtonFilled(
+                    buttonText: "Buy Ticket",
+                    withNavBar: false,),
                   flex: 1,
                 ),
               ],
             ),
           ),),
-          SliverToBoxAdapter(child: EventPriceSection(widgetList: _eventPriceList,tittle: "Price of Event",),),
-          SliverToBoxAdapter(child: EventPriceSection(widgetList: _dateOfEvent,tittle: "Date of Event",),),
+          SliverToBoxAdapter(
+            child: EventPriceSection(
+              htmlData: eventModel?.priceOfEvent,
+              tittle: "Price of Event",
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: EventPriceSection(
+              htmlData: eventModel?.dateOfEvent,
+              tittle: "Date of Event",
+            ),
+          ),
           SliverToBoxAdapter(child: Padding(
             padding: EdgeInsets.all(16),
             child: Column(
@@ -76,16 +111,16 @@ class EventDetailsScreen extends StatelessWidget{
     );
   }
 
-  List<Widget> _eventPriceList = [
+  /*List<Widget> _eventPriceList = [
     RowItem(firstCol: "Country",secondCol: "Price",textStyle: TextStyle(fontWeight: FontWeight.bold),),
     RowItem(firstCol: "BDT",secondCol: "250",),
     RowItem(firstCol: "INR",secondCol: "130",),
     RowItem(firstCol: "USD",secondCol: "7.0",),
     RowItem(firstCol: "AUS",secondCol: "9",),
     RowItem(firstCol: "EUR",secondCol: "5",),
-  ];
+  ];*/
 
-  List<Widget> _dateOfEvent = [
+  /*List<Widget> _dateOfEvent = [
     RowItem(firstCol: "City",secondCol: "Country",thirdCol:"Date",textStyle: TextStyle(fontWeight: FontWeight.bold),),
     RowItem(firstCol: "Dhaka",secondCol: "BAN",thirdCol: "7th May 2022",),
     RowItem(firstCol: "Dhaka",secondCol: "BAN",thirdCol: "7th May 2022",),
@@ -95,6 +130,6 @@ class EventDetailsScreen extends StatelessWidget{
     RowItem(firstCol: "Dhaka",secondCol: "BAN",thirdCol: "7th May 2022",),
     RowItem(firstCol: "Dhaka",secondCol: "BAN",thirdCol: "7th May 2022",),
 
-  ];
+  ];*/
 
 }

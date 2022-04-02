@@ -1,15 +1,15 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
-import 'package:chillhall_app/components/listitems/artist_profile_item.dart';
 import 'package:chillhall_app/components/listitems/event_item.dart';
-import 'package:chillhall_app/model/Event_model.dart';
+import 'package:chillhall_app/model/event_model.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
+import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
 class UpComingEventSection extends StatelessWidget{
-
   const UpComingEventSection({Key? key}) : super(key: key);
 
   @override
@@ -30,6 +30,14 @@ class UpComingEventSection extends StatelessWidget{
                       eventName: eventProvider.upComingEventList[index].eventTitle,
                       artists: eventProvider.upComingEventList[index].artistName,
                       eventImageLink: ApiRepository.imageBaseUrl+"${eventProvider.upComingEventList[index].eventImage}",
+                      function: (){
+                        pushNewScreen(
+                            context,
+                            screen: EventDetailsScreen(
+                              eventModel: eventProvider.upComingEventList[index],
+                            ),
+                        );
+                      },
                     );
                   },
                     itemCount: eventProvider.upComingEventList.length,

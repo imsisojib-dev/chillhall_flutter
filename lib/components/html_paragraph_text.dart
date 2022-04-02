@@ -1,6 +1,7 @@
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 class HtmlParagraphText extends StatelessWidget{
   final String? tittleText;
@@ -20,6 +21,9 @@ class HtmlParagraphText extends StatelessWidget{
           Text(tittleText??"",style: tittleTextStyle,),
           SizedBox(height: 8,),
           Html(data: htmlText,),
+          /*HtmlWidget(
+            htmlText??"",
+          )*/
         ],
       ),
     );
