@@ -26,7 +26,7 @@ class _ConcertSliderState extends State<ConcertSlider>{
   Widget build(BuildContext context) {
     return Consumer<SliderProvider>(
       builder: (_,sliderProvider,child){
-        return Stack(
+        return sliderProvider.sliders.isNotEmpty?Stack(
           children: [
             CarouselSlider.builder(
               options: CarouselOptions(
@@ -67,7 +67,7 @@ class _ConcertSliderState extends State<ConcertSlider>{
 
                 ))
           ],
-        );
+        ):Center(child: CircularProgressIndicator(),);
       },
     );
   }

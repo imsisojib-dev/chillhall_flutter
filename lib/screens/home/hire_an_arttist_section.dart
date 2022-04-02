@@ -19,7 +19,7 @@ class HireAnArtistSection extends StatelessWidget{
   Widget build(BuildContext context) {
     return Consumer<ArtistProvider>(
       builder: (_,artistProvider,child){
-        return Container(
+        return artistProvider.artistList.isNotEmpty?Container(
           padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Column(
             children: [
@@ -49,7 +49,7 @@ class HireAnArtistSection extends StatelessWidget{
               )
             ],
           ),
-        );
+        ):Container();
       },
     );
   }

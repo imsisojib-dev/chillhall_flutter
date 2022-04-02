@@ -16,7 +16,7 @@ class UpComingEventSection extends StatelessWidget{
   Widget build(BuildContext context) {
     return Consumer<EventProvider>(
         builder: (_,eventProvider,child){
-          return Container(
+          return eventProvider.upComingEventList.isNotEmpty?Container(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Column(
               children: [
@@ -46,7 +46,7 @@ class UpComingEventSection extends StatelessWidget{
                 ),
               ],
             ),
-          );
+          ):Container();
         }
     );
   }

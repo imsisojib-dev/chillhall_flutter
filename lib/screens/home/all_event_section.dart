@@ -15,7 +15,7 @@ class AllEventSection extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Consumer<EventProvider>(builder: (_,eventProvider,child){
-      return Container(
+      return eventProvider.allEvents.isNotEmpty?Container(
         padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Column(
           children: [
@@ -45,7 +45,7 @@ class AllEventSection extends StatelessWidget{
             ),
           ],
         ),
-      );
+      ):Container();
     });
   }
 
