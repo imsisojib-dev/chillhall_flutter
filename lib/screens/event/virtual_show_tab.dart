@@ -20,10 +20,13 @@ class VirtualShowTab extends StatelessWidget{
             child: Column(
               children: [
                 Consumer<AppInfoProvider>(
-                    builder:(_,appInfoProvider, child) => Html(
-                      data: appInfoProvider.appInfos[0].createEventText,
-                    )
-                ),                SizedBox(height: 16,),
+                    builder:(_,appInfoProvider, child) {
+                      return appInfoProvider.appInfos.length>0? Html(
+                        data: appInfoProvider.appInfos[0].createEventText,
+                      ):Container();
+                    }
+                ),
+                SizedBox(height: 16,),
                 BasicTextField(tittleText: "Event Name",hintText: "Joy Bangla Concert",isMandatoryField: true,),
                 SizedBox(height: 8,),
                 BasicDropdownMenuButton(

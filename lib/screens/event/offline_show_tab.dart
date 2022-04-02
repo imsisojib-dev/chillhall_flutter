@@ -20,9 +20,11 @@ class OfflineShowTab extends StatelessWidget{
             child: Column(
               children: [
                 Consumer<AppInfoProvider>(
-                    builder:(_,appInfoProvider, child) => Html(
-                      data: appInfoProvider.appInfos[0].createEventText,
-                    )
+                    builder:(_,appInfoProvider, child) {
+                      return appInfoProvider.appInfos.length>0? Html(
+                        data: appInfoProvider.appInfos[0].createEventText,
+                      ):Container();
+                    }
                 ),
                 SizedBox(height: 16,),
                 BasicDropdownMenuButton(
