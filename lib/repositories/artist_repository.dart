@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:chillhall_app/model/Artist_model.dart';
+import 'package:chillhall_app/model/artist_model.dart';
 import 'package:http/http.dart';
 
 import 'api_repository.dart';

@@ -10,7 +10,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ArtistProfileInfoSection extends StatelessWidget{
-  const ArtistProfileInfoSection({Key? key}) : super(key: key);
+  final String? artistName;
+  final String? heartNo;
+  final String? artistType;
+  const ArtistProfileInfoSection({Key? key, this.artistName, this.heartNo, this.artistType}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,18 +27,19 @@ class ArtistProfileInfoSection extends StatelessWidget{
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Nirmal Chowdhury",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),textAlign: TextAlign.center,),
+              Text(artistName??"",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),textAlign: TextAlign.center,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
-                  Text("150,216",style: Theme.of(context).textTheme.bodyText2),
+                  SizedBox(width: 4,),
+                  Text(heartNo??"0",style: Theme.of(context).textTheme.bodyText2),
                 ],
               ),
             ],
           ),
 
-          Text("Singer USA",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0)),
+          Text(artistType??"",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0)),
           SizedBox(height: 8,),
           Row(
             children: [

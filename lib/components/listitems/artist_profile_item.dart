@@ -14,7 +14,8 @@ class ArtistProfileItem extends StatelessWidget{
   final String? heartNo;
   final ImageTypeEnum imageType;
   final dynamic image;
-  const ArtistProfileItem({Key? key, this.artistName, this.artistType, this.heartNo,required this.imageType,required this.image}) : super(key: key);
+  final Function? function;
+  const ArtistProfileItem({Key? key, this.artistName, this.artistType, this.heartNo,required this.imageType,required this.image, this.function}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +45,12 @@ class ArtistProfileItem extends StatelessWidget{
                 SizedBox(height: 8,),
               ],
             ),
-            ButtonFilled(buttonText: "Visit Profile",buttonColor: Theme.of(context).primaryColorDark,width: 180,route: Routes.ARTIST_PROFILE,),
+            ButtonFilled(
+              buttonText: "Visit Profile",
+              buttonColor: Theme.of(context).primaryColorDark,
+              width: 180,
+              function: function,
+            ),
           ],
         ),
       ),

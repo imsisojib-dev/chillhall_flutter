@@ -1,4 +1,4 @@
-import 'package:chillhall_app/model/Artist_model.dart';
+import 'package:chillhall_app/model/artist_model.dart';
 import 'package:chillhall_app/repositories/artist_repository.dart';
 import 'package:flutter/cupertino.dart';
 

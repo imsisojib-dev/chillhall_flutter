@@ -16,20 +16,20 @@ class ArtistModel {
   String? status;
 
   ArtistModel({
-      this.artistId, 
-      this.artistName, 
-      this.artistType, 
-      this.artistImage, 
-      this.coverImage, 
-      this.artistAlt, 
-      this.fb, 
-      this.artistSlug, 
-      this.twitter, 
-      this.instagram, 
-      this.details, 
-      this.promoVideo, 
-      this.heart, 
-      this.status,});
+    this.artistId,
+    this.artistName,
+    this.artistType,
+    this.artistImage,
+    this.coverImage,
+    this.artistAlt,
+    this.fb,
+    this.artistSlug,
+    this.twitter,
+    this.instagram,
+    this.details,
+    this.promoVideo,
+    this.heart,
+    this.status,});
 
   ArtistModel.fromJson(dynamic json) {
     artistId = json['artist_id'];

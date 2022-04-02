@@ -2,9 +2,12 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
 import 'package:chillhall_app/components/listitems/artist_profile_item.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
+import 'package:chillhall_app/model/artist_model.dart';
 import 'package:chillhall_app/providers/artist_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
+import 'package:chillhall_app/screens/artist_profile/artist_profile_screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
 class HireAnArtistSection extends StatelessWidget{
@@ -31,6 +34,11 @@ class HireAnArtistSection extends StatelessWidget{
                     heartNo: artistProvider.artistList[index].heart,
                     image: ApiRepository.imageBaseUrl+"${artistProvider.artistList[index].artistImage}",
                     imageType: ImageTypeEnum.network,
+                    function: (){
+                      pushNewScreen(
+                          context,
+                          screen: ArtistProfileScreen(artistModel: artistProvider.artistList[index],));
+                    },
                   );
                 },
                  itemCount: artistProvider.artistList.length,

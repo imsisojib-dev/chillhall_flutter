@@ -47,7 +47,7 @@ class ArtistProfileWithNoItem extends StatelessWidget{
                   ],
                 ),
                 SizedBox(height: 8,),
-                ButtonFilled(route: Routes.ARTIST_PROFILE,buttonText: "Visit Profile",buttonColor: Theme.of(context).primaryColorDark,width: 180,),
+                ButtonFilled(buttonText: "Visit Profile",buttonColor: Theme.of(context).primaryColorDark,width: 180,),
               ],
             ),
           ],

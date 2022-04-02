@@ -49,12 +49,15 @@ dependencies:
   persistent_bottom_nav_bar: ^4.0.2
 
   flutter_widget_from_html: ^0.8.5
+  flutter_html: ^3.0.0-alpha.2
 
   timelines: ^0.1.0
   timeline_tile: ^2.0.0
   fluttertoast: ^8.0.9
   flutter_hooks: ^0.18.2+1
   cached_network_image: ^3.2.0
+
+  flutter_screenutil: ^5.3.1  #adapting screen sized
 
 dev_dependencies:
   flutter_test:
