@@ -13,8 +13,6 @@ class BasicTextField extends StatefulHookWidget{
   final TextEditingController? controller;
   final TextInputType? inputType;
   final Function? onChanged;
-  final bool isPassword;
-  final bool isPasswordVisible;
   final bool isDate;
   final bool isMandatoryField;
   final Color enableBorderColor;
@@ -25,11 +23,11 @@ class BasicTextField extends StatefulHookWidget{
   ///tittleText: if it is null, then tittle won't be shown.
   ///isPassword is false by default
   ///isPasswordVisible is false by default
-  BasicTextField({Key? key,this.isExpand = true,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isPassword=false,this.isMandatoryField=false,this.isPasswordVisible=false,this.enableBorderColor=AppColors.white10,this.isDate=false}) : super(key: key);
+  BasicTextField({Key? key,this.isExpand = true,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isMandatoryField=false,this.enableBorderColor=AppColors.white10,this.isDate=false}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
-    return _BasicTextFieldState(isExpand: isExpand,height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged,isPassword: isPassword,isPasswordVisible: isPasswordVisible, enableBorderColor: enableBorderColor, isDate: isDate, isMandatoryField: isMandatoryField);
+    return _BasicTextFieldState(isExpand: isExpand,height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged, enableBorderColor: enableBorderColor, isDate: isDate, isMandatoryField: isMandatoryField);
   }
 
 }
@@ -42,14 +40,12 @@ class _BasicTextFieldState extends State<BasicTextField>{
   final TextEditingController? controller;
   final TextInputType? inputType;
   final Function? onChanged;
-  bool isPassword;
-  bool isPasswordVisible;
   bool isDate;
   bool isMandatoryField;
   Color enableBorderColor;
   double height;
   bool isExpand;
-  _BasicTextFieldState({required this.isExpand,required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPassword,required this.isPasswordVisible,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
+  _BasicTextFieldState({required this.isExpand,required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
 
   @override
   void dispose() {
@@ -73,23 +69,6 @@ class _BasicTextFieldState extends State<BasicTextField>{
                       isMandatoryField?Text("*",style: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),):Text(""),
                       Text(additionalTittleText??"",style: TextDecorations.getNormalTextStyle(context),),
                     ],),
-                    Visibility(
-                      visible: isPassword, //if isPassword not defined, then it will act as false.
-                      child: InkWell(
-                        onTap: (){
-                          setState(() {
-                            isPasswordVisible = !isPasswordVisible;
-                          });
-                        },
-                        child: isPasswordVisible?const Icon(
-                          Icons.visibility,
-                          color: AppColors.red400,
-                        ):const Icon(
-                          Icons.visibility_off,
-                          color: AppColors.red400,
-                        ),
-                      ),
-                    )
                   ],),
                 const SizedBox(height: 6,),
               ],
@@ -104,7 +83,6 @@ class _BasicTextFieldState extends State<BasicTextField>{
             scrollPhysics: const BouncingScrollPhysics(),
             maxLines: isExpand?null:1,
             maxLength: null,
-            obscureText: isPassword && !isPasswordVisible,
             controller: controller,
             keyboardType: inputType,
             decoration: InputDecoration(

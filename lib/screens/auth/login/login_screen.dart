@@ -1,5 +1,6 @@
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/components/password_textfield.dart';
 import 'package:chillhall_app/model/response_map.dart';
 import 'package:chillhall_app/model/login_model.dart';
 import 'package:chillhall_app/providers/auth_provider.dart';
@@ -66,15 +67,13 @@ class LoginScreen extends StatelessWidget {
                         controller: _emailController,
                         tittleText: "Email or Phone Number",
                         hintText: "johndoe@gmail.com",
-                        isExpand: false,
+                        isExpand: true,
                       ),
                       SizedBox(height: 16,),
-                      BasicTextField(
+                      PasswordTextField(
                         controller: _passwordController,
                         tittleText: "Password",
                         hintText: "Password",
-                        isPassword: true,
-                        isExpand: false,
                       ),
                       SizedBox(height: 4,),
                       Align(alignment: Alignment.topRight,child: InkWell(onTap: (){

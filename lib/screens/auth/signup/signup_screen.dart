@@ -1,5 +1,6 @@
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/components/password_textfield.dart';
 import 'package:chillhall_app/model/response_map.dart';
 import 'package:chillhall_app/model/signup_model.dart';
 import 'package:chillhall_app/providers/auth_provider.dart';
@@ -64,11 +65,25 @@ class SignUpScreen extends StatelessWidget{
                         ],
                       ),
                       SizedBox(height: 32,),
-                      BasicTextField(isExpand: false,tittleText: "Name",hintText: "John Doe",controller: _nameController,),
+                      BasicTextField(
+                        isExpand: true,
+                        tittleText: "Name",
+                        hintText: "John Doe",
+                        controller: _nameController,
+                      ),
                       SizedBox(height: 16,),
-                      BasicTextField(isExpand: false,tittleText: "Email or Phone Number",hintText: "johndoe@gmail.com",controller: _emailController,),
+                      BasicTextField(
+                        isExpand: true,
+                        tittleText: "Email or Phone Number",
+                        hintText: "johndoe@gmail.com",
+                        controller: _emailController,
+                      ),
                       SizedBox(height: 16,),
-                      BasicTextField(isExpand: false,tittleText: "Password",hintText: "Password",isPassword: true,controller: _passwordController,),
+                      PasswordTextField(
+                        tittleText: "Password",
+                        hintText: "Password",
+                        controller: _passwordController,
+                      ),
                       SizedBox(height: 24,),
                       !authProvider.registerLoading?ButtonFilled(
                         checkAuthentication: false,

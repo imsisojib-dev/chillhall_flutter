@@ -1,6 +1,7 @@
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/components/imageview/circular_imageview.dart';
+import 'package:chillhall_app/components/password_textfield.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/resources/images.dart';
@@ -31,11 +32,20 @@ class UserProfileScreen extends StatelessWidget{
                 SizedBox(height: 8,),
                 BasicTextField(tittleText: "Email Address",hintText: "johndoe@gmail.com",),
                 SizedBox(height: 8,),
-                BasicTextField(tittleText: "Old Password",hintText: "******",),
+                PasswordTextField(
+                  tittleText: "Old Password",
+                  hintText: "******",
+                ),
                 SizedBox(height: 8,),
-                BasicTextField(tittleText: "New Password",hintText: "type password",isPassword: true,),
+                PasswordTextField(
+                  tittleText: "New Password",
+                  hintText: "type password",
+                ),
                 SizedBox(height: 8,),
-                BasicTextField(tittleText: "Confirm New Password",hintText: "type password",isPassword: true,),
+                PasswordTextField(
+                  tittleText: "Confirm New Password",
+                  hintText: "type password",
+                ),
                 SizedBox(height: 24,),
                 ButtonFilled(buttonText: "Update Profile",width: MediaQuery.of(context).size.width,),
                 SizedBox(height: 40,),
