@@ -32,18 +32,18 @@ class _DashboardHomeScreen extends State<DashboardHomeScreen> with SingleTickerP
   int index = 0;
   var tittleList = [
     "Dashboard",
-    "Subscription",
+    //"Subscription",
     "Ticket",
-    "Wallet",
+    //"Wallet",
     "Access Code",
     "Transaction",
-    "Artist Portfolio",
+    //"Artist Portfolio",
     "User Profile"];
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(vsync: this, length: 8);
+    _tabController = TabController(vsync: this, length: tittleList.length);
     _tabController.addListener(() => tabPositionUpdateListener());
   }
 
@@ -81,12 +81,12 @@ class _DashboardHomeScreen extends State<DashboardHomeScreen> with SingleTickerP
               indicatorColor: AppColors.white50,
               tabs: <Widget>[
                 CustomTab(tabName: "DashBoard"),
-                CustomTab(tabName: "Subscription"),
+                //CustomTab(tabName: "Subscription"),
                 CustomTab(tabName: "Ticket"),
-                CustomTab(tabName: "Wallet",),
+                //CustomTab(tabName: "Wallet",),
                 CustomTab(tabName: "Access Code"),
                 CustomTab(tabName: "Transaction"),
-                CustomTab(tabName: "Artist Portfolio"),
+                //CustomTab(tabName: "Artist Portfolio"),
                 CustomTab(tabName: "User Profile"),
               ],
             ),
@@ -98,12 +98,12 @@ class _DashboardHomeScreen extends State<DashboardHomeScreen> with SingleTickerP
               controller: _tabController,
               children: [
                 DashboardScreen(),
-                SubscriptionScreen(),
+                //SubscriptionScreen(),
                 TicketScreen(),
-                WalletScreen(),
+                //WalletScreen(),
                 AccessCodeScreen(),
                 TransactionScreen(),
-                ArtistPortfolioScreen(),
+                //ArtistPortfolioScreen(),
                 UserProfileScreen(),
               ],
             ),

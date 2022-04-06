@@ -109,7 +109,7 @@ class CreateScreen extends StatelessWidget{
                   ),
                   SizedBox(height: 24,),
                   ButtonFilled(
-                    buttonText: "I'm Interested",
+                    buttonText: "Submit",
                     height: 50,
                     width: MediaQuery.of(context).size.width,
                   ),

@@ -79,7 +79,7 @@ class VirtualShowTab extends StatelessWidget{
                   additionalTittleText: "(Optional)",
                 ),
                 SizedBox(height: 24,),
-                ButtonFilled(buttonText: "I'm Interested",width: MediaQuery.of(context).size.width,),
+                ButtonFilled(buttonText: "Submit",width: MediaQuery.of(context).size.width,),
                 SizedBox(height: 40,),
               ],
             ),
