@@ -16,7 +16,7 @@ class TopArtistSection extends StatelessWidget{
           HeadLine(tittleText: "Top 10 Artist in Bangladesh",),
           Container(
             width: MediaQuery.of(context).size.width,
-            height: 310,
+            height: 300,
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: <Widget>[

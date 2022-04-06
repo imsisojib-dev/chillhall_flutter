@@ -4,6 +4,8 @@ import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
+import 'package:chillhall_app/shimmers/concert_slider_shimmer.dart';
+import 'package:chillhall_app/shimmers/listitems/concert_item_shimmer.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
@@ -67,7 +69,7 @@ class _ConcertSliderState extends State<ConcertSlider>{
 
                 ))
           ],
-        ):Center(child: CircularProgressIndicator(),);
+        ):ConcertSliderShimmer();
       },
     );
   }

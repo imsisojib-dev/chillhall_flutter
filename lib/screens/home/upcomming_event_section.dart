@@ -5,6 +5,7 @@ import 'package:chillhall_app/model/event_model.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
+import 'package:chillhall_app/shimmers/listitems/shimmer_event_item.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
@@ -16,12 +17,13 @@ class UpComingEventSection extends StatelessWidget{
   Widget build(BuildContext context) {
     return Consumer<EventProvider>(
         builder: (_,eventProvider,child){
-          return eventProvider.upComingEventList.isNotEmpty?Container(
+          return Container(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Column(
               children: [
                 HeadLine(tittleText: "Upcoming Event",captionText: "See all",),
-                Container(
+                eventProvider.upComingEventList.isNotEmpty?Container(
+                  margin: EdgeInsets.only(top: 16),
                   width: MediaQuery.of(context).size.width,
                   height: 310,
                   child: ListView.builder(itemBuilder: (_,index){
@@ -43,10 +45,20 @@ class UpComingEventSection extends StatelessWidget{
                     itemCount: eventProvider.upComingEventList.length,
                     scrollDirection: Axis.horizontal,
                   ),
+                ):Container(
+                  margin: EdgeInsets.only(top: 16),//shimmer effect
+                  width: MediaQuery.of(context).size.width,
+                  height: 310,
+                  child: ListView.builder(itemBuilder: (_,index){
+                    return ShimmerEventItem();
+                  },
+                    itemCount: 5,
+                    scrollDirection: Axis.horizontal,
+                  ),
                 ),
               ],
             ),
-          ):Container();
+          );
         }
     );
   }

@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget{
           SliverToBoxAdapter(child: HireAnArtistSection(tittleText: "Hire an Artist",captionText: "See all",),),
           SliverToBoxAdapter(child: UpComingEventSection(),),
           SliverToBoxAdapter(child: AllEventSection(),),
-          //SliverToBoxAdapter(child: TopArtistSection(),),
+          SliverToBoxAdapter(child: TopArtistSection(),),
           //SliverToBoxAdapter(child: TrendingMovieSection(),),
           //SliverToBoxAdapter(child: FreeMovieSection(),),
           //SliverToBoxAdapter(child: TopMovieSection(),),
