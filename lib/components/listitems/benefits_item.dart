@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 
 class BenefitItem extends StatelessWidget{
   final String? benefitName;
-  const BenefitItem({Key? key, this.benefitName}) : super(key: key);
+  final String image;
+  const BenefitItem({Key? key, this.benefitName, required this.image}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class BenefitItem extends StatelessWidget{
               borderRadius: BorderRadius.all(Radius.circular(200)),
             ),
             child: Center(
-              child: Icon(Icons.contact_mail,size: 40,color: AppColors.white50,),
+              child: Image.asset(image,height: 40,width: 40,fit: BoxFit.contain,),
             ),
           ),
           SizedBox(height: 6,),

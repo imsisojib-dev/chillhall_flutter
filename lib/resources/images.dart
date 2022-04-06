@@ -17,4 +17,12 @@ class AppIcons {
   static const String facebook_logo = "assets/icons/Facebook.png";
   static const String appple_logo = "assets/icons/apple.png";
   static const String takaIcon = "assets/icons/taka_icon.png";
+
+  //create-screen
+  static const String ownPortfolio = "assets/icons/icon_own_portfolio.png";
+  static const String hostEvents = "assets/icons/icon_host_events.png";
+  static const String earnMoney = "assets/icons/icon_earn_money.png";
+  static const String connectingEvents = "assets/icons/icon_connecting_events.png";
+  static const String secureConnection = "assets/icons/icon_secure_connection.png";
+  static const String premiumSupport = "assets/icons/icon_premium.png";
 }

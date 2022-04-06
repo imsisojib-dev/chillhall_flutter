@@ -36,6 +36,7 @@ class ShimmerArtistProfileItem extends StatelessWidget{
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
+                    SizedBox(width: 4,),
                     ShimmerContainer(width: 50,),
                   ],
                 ),
