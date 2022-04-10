@@ -7,6 +7,7 @@ import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ArtistProfileWithNoItem extends StatelessWidget{
   const ArtistProfileWithNoItem({Key? key}) : super(key: key);
@@ -14,10 +15,13 @@ class ArtistProfileWithNoItem extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       margin: EdgeInsets.all(8),
       child: Container(
         width: 200,
-        //padding: EdgeInsets.all(8),
+        padding: EdgeInsets.all(8),
         child: Stack(
           children: [
             Positioned(
@@ -33,20 +37,24 @@ class ArtistProfileWithNoItem extends StatelessWidget{
             ),
               ),),
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 CircularImageView(imageTypeEnum: ImageTypeEnum.asset, image: AppImages.consertSlider),
-                Text("Nirmal Chowdhury",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0)),
-                Text("Singer USA",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0)),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Column(
                   children: [
-                    Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
-                    Text("150,216",style: Theme.of(context).textTheme.bodyText2),
+                    Text("Nirmal Chowdhury",style: TextDecorations.getBoldTextStyle(context,fontSize: 18.0)),
+                    Text("Singer USA",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
+                        SizedBox(width: 4.w,),
+                        Text("150,216",style: Theme.of(context).textTheme.bodyText2),
+                      ],
+                    ),
                   ],
                 ),
-                SizedBox(height: 8,),
                 ButtonFilled(buttonText: "Visit Profile",buttonColor: Theme.of(context).primaryColorDark,width: 180,),
               ],
             ),

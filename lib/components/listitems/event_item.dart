@@ -17,6 +17,9 @@ class EventItem extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       margin: EdgeInsets.all(8),
       child: ClipRRect(
         borderRadius: BorderRadius.all(Radius.circular(10)),

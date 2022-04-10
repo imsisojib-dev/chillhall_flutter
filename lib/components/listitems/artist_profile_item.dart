@@ -7,6 +7,7 @@ import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ArtistProfileItem extends StatelessWidget{
   final String? artistName;
@@ -20,6 +21,9 @@ class ArtistProfileItem extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       margin: EdgeInsets.all(8),
       child: Container(
         width: 200,
@@ -39,6 +43,7 @@ class ArtistProfileItem extends StatelessWidget{
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
+                    SizedBox(width: 4.w,),
                     Text(heartNo??"",style: Theme.of(context).textTheme.bodyText2),
                   ],
                 ),
