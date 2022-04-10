@@ -25,4 +25,7 @@ class AppIcons {
   static const String connectingEvents = "assets/icons/icon_connecting_events.png";
   static const String secureConnection = "assets/icons/icon_secure_connection.png";
   static const String premiumSupport = "assets/icons/icon_premium.png";
+
+  //event details
+  static const String priceOfEvent = "assets/icons/icon_price_of_event.png";
 }

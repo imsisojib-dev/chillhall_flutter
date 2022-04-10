@@ -1,5 +1,6 @@
 import 'package:chillhall_app/components/row_item.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
+import 'package:chillhall_app/resources/images.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class EventPriceSection extends StatelessWidget{
         children: [
           Row(
             children: [
-              Icon(Icons.money),
+              Image.asset(AppIcons.priceOfEvent,width: 24,height: 24,),
               SizedBox(width: 4,),
               Text(tittle??"",style: TextDecorations.getBoldTextStyle(context,fontSize: 16.0),),
             ],
