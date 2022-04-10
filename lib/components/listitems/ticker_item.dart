@@ -4,6 +4,7 @@ import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TicketItem extends StatelessWidget{
   const TicketItem({Key? key}) : super(key: key);
@@ -26,12 +27,15 @@ class TicketItem extends StatelessWidget{
                     Text("Gane Gane Miluk Pran",style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 18.0),),
                     Text("Artist: Ramita Ray Chowdhury",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
                     Text("Platform: Zoom",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
+                    SizedBox(height: 8.h,),
                     ButtonFilled(
                       buttonText: "pending",
                       buttonColor: Color(0x80FFCA2C),
                       height: 24,
                       width: 70,
-                      buttonTextStyle: TextDecorations.getNormalTextStyle(context,fontSize: 12.0,color: Color(0xFFFFCA2C),),)
+                      buttonTextStyle: TextDecorations.getNormalTextStyle(context,fontSize: 12.0,color: Color(0xFFFFCA2C),),
+                    ),
+                    SizedBox(height: 8.h,),
                   ],
                 ),
               ),

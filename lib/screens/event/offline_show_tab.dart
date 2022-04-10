@@ -1,6 +1,7 @@
 import 'package:chillhall_app/components/basic_dropdownmenubutton.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/components/multiline_textfield.dart';
 import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -55,8 +56,7 @@ class OfflineShowTab extends StatelessWidget{
                   hintText: "select",
                 ),
                 SizedBox(height: 8,),
-                BasicTextField(
-                  height: 150,
+                MultilineTextField(
                   tittleText: "Requirement Details",
                   hintText: "write here...",
                   additionalTittleText: "(Optional)",

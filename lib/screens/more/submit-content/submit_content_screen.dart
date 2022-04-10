@@ -1,4 +1,5 @@
 import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
+import 'package:chillhall_app/components/basic_dropdownmenubutton.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,29 +21,55 @@ class SubmitContentScreen extends StatelessWidget{
                 children: [
                   Text("At ChillHall we will be shortly introducing Live Streaming and Pre-recorded Programs of various reputed artists from Bangladesh and India. Our objective is to arrange the event & enable online ticketing for Bangladesh, India, and International Customers."),
                   SizedBox(height: 16,),
-                  BasicTextField(tittleText: "Event Name",hintText: "Joy Bangla Concert",isMandatoryField: true,),
+                  BasicTextField(
+                    tittleText: "Content Tittle",
+                    hintText: "Content Tittle",
+                    ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Artist Name",hintText: "Shae Gill",isMandatoryField: true,),
+                  BasicTextField(
+                    tittleText: "Content Format",
+                    hintText: "Content Format",
+                    ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Artist Category",hintText: "select category",isMandatoryField: true,),
+                  BasicTextField(
+                    tittleText: "Content Genre",
+                    hintText: "Content Genre",
+                    ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Event Time",hintText: "12:00 PM",additionalTittleText: "(Optional)",),
+                  BasicTextField(
+                    tittleText: "Trailer Link",
+                    hintText: "eg. google drive, we tranfer etc.",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Platform",hintText: "select",additionalTittleText: "(Optional)",),
+                  BasicTextField(
+                    tittleText: "Director Name",
+                    hintText: "Director Name",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Start Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
+                  BasicDropdownMenuButton(
+                    tittleText: "Country",
+                    hintText: "select",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "End Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
+                  BasicTextField(
+                    tittleText: "Lead Actors",
+                    hintText: "Lead Actors",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Genres",hintText: "select",isMandatoryField: true,),
+                  BasicTextField(
+                    tittleText: "Production House",
+                    hintText: "Production House",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Email Address",hintText: "demo@gmail.com",isMandatoryField: true,),
+                  BasicTextField(
+                    tittleText: "Email",
+                    hintText: "demo@gmail.com",
+                  ),
                   SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Contact Number",hintText: "01XXXXXXXX",isMandatoryField: true,),
-                  SizedBox(height: 8,),
-                  BasicTextField(tittleText: "How did you hear about us?",hintText: "your answer",),
-                  SizedBox(height: 8,),
-                  BasicTextField(tittleText: "Requirement Details",hintText: "write here...",additionalTittleText: "(Optional)",),
+                  BasicTextField(
+                    tittleText: "Contact Number",
+                    hintText: "01XXXXXXXX",
+                  ),
                   SizedBox(height: 24,),
                   ButtonFilled(buttonText: "Submit Your Content",width: MediaQuery.of(context).size.width,),
                   SizedBox(height: 40,),

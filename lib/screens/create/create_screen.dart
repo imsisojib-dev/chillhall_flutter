@@ -5,6 +5,7 @@ import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/components/buttons/button_with_tittle.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
 import 'package:chillhall_app/components/listitems/benefits_item.dart';
+import 'package:chillhall_app/components/multiline_textfield.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
@@ -48,9 +49,8 @@ class CreateScreen extends StatelessWidget{
                     isMandatoryField: true,
                   ),
                   SizedBox(height: 8,),
-                  BasicTextField(
-                    height: 150,
-                    tittleText: "Bio",
+                  MultilineTextField(
+                    tittleText: "About",
                     hintText: "write here...",
                     isMandatoryField: true,
                   ),
@@ -109,7 +109,7 @@ class CreateScreen extends StatelessWidget{
                   ),
                   SizedBox(height: 24,),
                   ButtonFilled(
-                    buttonText: "Submit",
+                    buttonText: "I'm Interested",
                     height: 50,
                     width: MediaQuery.of(context).size.width,
                   ),

@@ -1,4 +1,5 @@
 import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
+import 'package:chillhall_app/components/basic_dropdownmenubutton.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/providers/appinfo_provider.dart';
@@ -32,9 +33,12 @@ class FindTicketScreen extends StatelessWidget{
                       ):Container(),),
                   ),
                   SizedBox(height: 24,),
-                  BasicTextField(tittleText: "Select Your Event",hintText: "select..",),
+                  BasicDropdownMenuButton(
+                    tittleText: "Select Your Event",
+                    hintText: "select",
+                  ),
                   SizedBox(height: 16,),
-                  BasicTextField(tittleText: "Email/Phone Number",hintText: "your contact number",),
+                  BasicTextField(tittleText: "Email/Phone Number",hintText: "Your contact number",),
                   SizedBox(height: 16,),
                   ButtonFilled(buttonText: "Find Your Ticket",width: MediaQuery.of(context).size.width,),
                 ],

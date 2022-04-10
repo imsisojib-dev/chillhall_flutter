@@ -1,11 +1,13 @@
 import 'package:chillhall_app/components/appbar/basic_sliver_appbar.dart';
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/components/multiline_textfield.dart';
 import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class ContactScreen extends StatelessWidget{
@@ -47,10 +49,13 @@ class ContactScreen extends StatelessWidget{
 
                     //text fields
                     BasicTextField(tittleText: "Your Name",hintText: "Your Name",),
+                    SizedBox(height: 8.h,),
                     BasicTextField(tittleText: "Email Address",hintText: "demo@gmail.com",),
+                    SizedBox(height: 8.h,),
                     BasicTextField(tittleText: "Contact Number",hintText: "Contact Number",),
-                    BasicTextField(tittleText: "Message",hintText: "your message",),
-                    SizedBox(height: 16,),
+                    SizedBox(height: 8.h,),
+                    MultilineTextField(tittleText: "Message",hintText: "write here...",),
+                    SizedBox(height: 16.h,),
                     ButtonFilled(width: MediaQuery.of(context).size.width,buttonText: "Send",),
 
                   ],

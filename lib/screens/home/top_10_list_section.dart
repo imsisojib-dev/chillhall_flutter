@@ -13,7 +13,7 @@ class TopArtistSection extends StatelessWidget{
       padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Column(
         children: [
-          HeadLine(tittleText: "Top 10 Artist in Bangladesh",),
+          HeadLine(tittleText: "Top 10 Artist",),
           Container(
             width: MediaQuery.of(context).size.width,
             height: 300,

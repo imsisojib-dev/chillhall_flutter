@@ -1,7 +1,6 @@
-import 'package:chillhall_app/resources/color_resources.dart';
+import 'package:chillhall_app/components/buttons/button_stroke.dart';
 import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/more/profile_info_section.dart';
-import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -31,7 +30,16 @@ class MoreScreen extends StatelessWidget{
                 MoreItem(name: "About",suffix: Icon(Icons.arrow_forward_ios_outlined),route: Routes.MORE_ABOUT_US,),
                 MoreItem(name: "Contact",suffix: Icon(Icons.arrow_forward_ios_outlined),route: Routes.MORE_CONTACT,),
                 MoreItem(name: "Privacy Policy",suffix: Icon(Icons.arrow_forward_ios_outlined),route: Routes.MORE_PRIVACY_POLICY,),
-                MoreItem(name: "Logout",suffix: Icon(Icons.arrow_forward_ios_outlined),style: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),route: Routes.LOGIN,),
+                //MoreItem(name: "Logout",suffix: Icon(Icons.arrow_forward_ios_outlined),style: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),route: Routes.LOGIN,),
+                SizedBox(height: 8,),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 16),
+                  child: ButtonStroke(
+                    //buttonColor: Theme.of(context).primaryColor,
+                    buttonText: "Logout",
+                    width: MediaQuery.of(context).size.width,
+                  ),
+                ),
                 SizedBox(height: 40,),
               ],
             ),

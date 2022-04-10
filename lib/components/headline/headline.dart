@@ -1,4 +1,5 @@
 import 'package:chillhall_app/resources/color_resources.dart';
+import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -19,12 +20,12 @@ class HeadLine extends StatelessWidget{
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(height: 24,width: 4,color: AppColors.red400,),
+            Container(height: 20,width: 4,color: AppColors.red400,),
             SizedBox(width: 8,),
             Text(tittleText??"",style: Theme.of(context).textTheme.headline5,)
           ],
         ),
-        suffix==null?Text(captionText??"",style: Theme.of(context).textTheme.caption,):suffix!
+        suffix==null?Text(captionText??"",style: TextDecorations.getNormalTextStyle(context,fontSize: 16.0),):suffix!
       ],
     );
   }
