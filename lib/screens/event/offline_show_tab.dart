@@ -31,13 +31,13 @@ class OfflineShowTab extends StatelessWidget{
                 BasicDropdownMenuButton(
                   tittleText: "Event Genres/Type",
                   hintText: "select",
-                  isMandatoryField: true,
+                  isMandatoryField: true, items: [],
                 ),
                 SizedBox(height: 8,),
                 BasicDropdownMenuButton(
                   tittleText: "Event Time",
                   hintText: "--:--:--",
-                  additionalTittleText: "(Optional)",),
+                  additionalTittleText: "(Optional)", items: [],),
                 SizedBox(height: 8,),
                 BasicTextField(tittleText: "Start Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
                 SizedBox(height: 8,),
@@ -53,7 +53,7 @@ class OfflineShowTab extends StatelessWidget{
                 SizedBox(height: 8,),
                 BasicDropdownMenuButton(
                   tittleText: "How did you hear about us?",
-                  hintText: "select",
+                  hintText: "select", items: [],
                 ),
                 SizedBox(height: 8,),
                 MultilineTextField(

@@ -66,14 +66,12 @@ class SignUpScreen extends StatelessWidget{
                       ),
                       SizedBox(height: 32,),
                       BasicTextField(
-                        isExpand: true,
                         tittleText: "Name",
                         hintText: "John Doe",
                         controller: _nameController,
                       ),
                       SizedBox(height: 16,),
                       BasicTextField(
-                        isExpand: true,
                         tittleText: "Email or Phone Number",
                         hintText: "johndoe@gmail.com",
                         controller: _emailController,

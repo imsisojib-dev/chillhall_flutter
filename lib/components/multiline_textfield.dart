@@ -75,6 +75,7 @@ class _MultilineTextFieldState extends State<MultilineTextField>{
           maxLines: maxLines,
           controller: controller,
           keyboardType: inputType,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
             isDense: true,

@@ -15,6 +15,7 @@ class ApiRepository{
   //events
   static const String upcoming_events = "/ticket/home/upcoming-events";
   static const String all_events = "/ticket/home/all-events";
+  static const String create_event = "/ticket/home/create-event-app";
 
   //get-info
   static const String getInfo = "/ticket/home/getinfo";
