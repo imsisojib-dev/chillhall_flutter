@@ -39,14 +39,14 @@ class CreateScreen extends StatelessWidget{
                   BasicDropdownMenuButton(
                     tittleText: "Artist Category",
                     hintText: "select",
-                    isMandatoryField: true,),
+                    isMandatoryField: true, items: [],),
                   SizedBox(height: 8,),
                   BasicTextField(tittleText: "Interest",hintText: "Interest",isMandatoryField: true,),
                   SizedBox(height: 8,),
                   BasicDropdownMenuButton(
                     tittleText: "Country",
                     hintText: "select",
-                    isMandatoryField: true,
+                    isMandatoryField: true, items: [],
                   ),
                   SizedBox(height: 8,),
                   MultilineTextField(

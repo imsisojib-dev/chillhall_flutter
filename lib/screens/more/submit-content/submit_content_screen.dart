@@ -48,7 +48,7 @@ class SubmitContentScreen extends StatelessWidget{
                   SizedBox(height: 8,),
                   BasicDropdownMenuButton(
                     tittleText: "Country",
-                    hintText: "select",
+                    hintText: "select", items: [],
                   ),
                   SizedBox(height: 8,),
                   BasicTextField(

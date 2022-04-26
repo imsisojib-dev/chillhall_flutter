@@ -35,7 +35,7 @@ class FindTicketScreen extends StatelessWidget{
                   SizedBox(height: 24,),
                   BasicDropdownMenuButton(
                     tittleText: "Select Your Event",
-                    hintText: "select",
+                    hintText: "select", items: [],
                   ),
                   SizedBox(height: 16,),
                   BasicTextField(tittleText: "Email/Phone Number",hintText: "Your contact number",),
