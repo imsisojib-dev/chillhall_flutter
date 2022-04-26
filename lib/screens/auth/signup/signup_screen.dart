@@ -37,9 +37,9 @@ class SignUpScreen extends StatelessWidget{
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      InkWell(onTap: (){
+                      IconButton(onPressed: (){
                         Navigator.pop(context);
-                      },child: const Icon(Icons.arrow_back_ios)),
+                      }, icon: Icon(Icons.arrow_back_ios)),
                       SizedBox(height: 16,),
                       Center(
                         child: Column(
