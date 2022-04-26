@@ -4,48 +4,40 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
+import '../helpers/widget_helper.dart';
+
 
 class BasicTextField extends StatefulHookWidget{
-
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
   final TextEditingController? controller;
   final TextInputType? inputType;
   final Function? onChanged;
-  final bool isDate;
   final bool isMandatoryField;
   final Color enableBorderColor;
-  final double height;
-  final bool isExpand;
-  ///use isExpand=false, in Password or email fields, where sized can't be updated.
-  ///Reason to make this component: basically we need textfield with tittle. so here it is.
   ///tittleText: if it is null, then tittle won't be shown.
-  ///isPassword is false by default
-  ///isPasswordVisible is false by default
-  BasicTextField({Key? key,this.isExpand = true,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isMandatoryField=false,this.enableBorderColor=AppColors.white10,this.isDate=false}) : super(key: key);
+  BasicTextField({Key? key, this.initialValue, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isMandatoryField=false,this.enableBorderColor=AppColors.white10,}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
-    return _BasicTextFieldState(isExpand: isExpand,height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged, enableBorderColor: enableBorderColor, isDate: isDate, isMandatoryField: isMandatoryField);
+    return _BasicTextFieldState(tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged, enableBorderColor: enableBorderColor, isMandatoryField: isMandatoryField);
   }
 
 }
 
 class _BasicTextFieldState extends State<BasicTextField>{
-
+  String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
   final TextEditingController? controller;
   final TextInputType? inputType;
   final Function? onChanged;
-  bool isDate;
   bool isMandatoryField;
   Color enableBorderColor;
-  double height;
-  bool isExpand;
-  _BasicTextFieldState({required this.isExpand,required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.enableBorderColor,required this.isDate,required this.isMandatoryField});
+  _BasicTextFieldState({this.initialValue,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.enableBorderColor,required this.isMandatoryField});
 
   @override
   void dispose() {
@@ -74,22 +66,17 @@ class _BasicTextFieldState extends State<BasicTextField>{
               ],
             )),
         SizedBox(
-          height: isExpand?height:40,
-          child: TextField(
-            /*onChanged: (value){
+          child: TextFormField(
+            initialValue: initialValue,
+            onChanged: (value){
               if(onChanged != null) onChanged!(value);
-            },*/
-            expands: isExpand,
+            },
             scrollPhysics: const BouncingScrollPhysics(),
-            maxLines: isExpand?null:1,
-            maxLength: null,
             controller: controller,
             keyboardType: inputType,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
-              suffixIcon: isDate?InkWell(onTap: (){
-                  //showDatePicker(context);
-              },child: Icon(Icons.calendar_today,color: AppColors.red400,)):null,
-              contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+              contentPadding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
               isDense: true,
               enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
@@ -117,12 +104,5 @@ class _BasicTextFieldState extends State<BasicTextField>{
       ],
     );
   }
-
-  /*showDatePicker(BuildContext context) async {
-    String date = await WidgetHelper.showDate(context);
-    setState((){
-      controller?.value = TextEditingValue(text: date);
-    });
-  }*/
 
 }

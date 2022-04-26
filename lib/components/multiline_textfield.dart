@@ -6,7 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 
 class MultilineTextField extends StatefulHookWidget{
-
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
@@ -18,7 +18,7 @@ class MultilineTextField extends StatefulHookWidget{
   final int maxLines;
   ///Reason to make this component: basically we need textfield with tittle. so here it is.
   ///tittleText: if it is null, then tittle won't be shown.
-  MultilineTextField({Key? key,this.maxLines = 7, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isMandatoryField=false,this.enableBorderColor=AppColors.white10}) : super(key: key);
+  MultilineTextField({Key? key, this.initialValue, this.maxLines = 7, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isMandatoryField=false,this.enableBorderColor=AppColors.white10}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
@@ -28,7 +28,7 @@ class MultilineTextField extends StatefulHookWidget{
 }
 
 class _MultilineTextFieldState extends State<MultilineTextField>{
-
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
@@ -38,7 +38,7 @@ class _MultilineTextFieldState extends State<MultilineTextField>{
   bool isMandatoryField;
   Color enableBorderColor;
   final int maxLines;
-  _MultilineTextFieldState({required this.maxLines, this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.enableBorderColor,required this.isMandatoryField});
+  _MultilineTextFieldState({this.initialValue,required this.maxLines, this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.enableBorderColor,required this.isMandatoryField});
 
   @override
   void dispose() {
@@ -66,10 +66,11 @@ class _MultilineTextFieldState extends State<MultilineTextField>{
                 const SizedBox(height: 6,),
               ],
             )),
-        TextField(
-          /*onChanged: (value){
+        TextFormField(
+          initialValue: initialValue,
+          onChanged: (value){
             if(onChanged != null) onChanged!(value);
-          },*/
+          },
           scrollPhysics: const BouncingScrollPhysics(),
           maxLines: maxLines,
           controller: controller,
