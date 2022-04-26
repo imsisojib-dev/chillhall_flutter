@@ -4,23 +4,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class BasicDropdownMenuButton extends StatefulWidget{
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
   final bool isMandatoryField;
-  const BasicDropdownMenuButton({Key? key, this.hintText, this.tittleText, this.additionalTittleText, this.isMandatoryField=false}) : super(key: key);
+  final List<String> items;
+  final Function? onChanged;
+  const BasicDropdownMenuButton({Key? key, this.hintText, this.tittleText, this.additionalTittleText, this.isMandatoryField=false, this.initialValue, required this.items, this.onChanged}) : super(key: key);
 
   @override
-  State<BasicDropdownMenuButton> createState() => _BasicDropdownMenuButtonState();
+  State<BasicDropdownMenuButton> createState() => _BasicDropdownMenuButtonState(slectedValue: initialValue);
 }
 
 class _BasicDropdownMenuButtonState extends State<BasicDropdownMenuButton> {
 
-  String? dropDownValue;
-  List<String> cityList = [
-    "First Item",
-    "Second Item",
-  ];
+  String? slectedValue;
+
+  _BasicDropdownMenuButtonState({this.slectedValue});
+
 
   @override
   Widget build(BuildContext context) {
@@ -63,13 +65,11 @@ class _BasicDropdownMenuButtonState extends State<BasicDropdownMenuButton> {
             hintStyle: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 12.0),
             hintText: widget.hintText??"",
             fillColor: Theme.of(context).primaryColorDark),
-        value: dropDownValue,
+        value: slectedValue,
         onChanged: (String? value) {
-          setState(() {
-            dropDownValue = value;
-          });
+          if(widget.onChanged!=null) widget.onChanged!(value);
         },
-        items: cityList
+        items: widget.items
             .map((cityTitle) => DropdownMenuItem(
             value: cityTitle, child: Text("$cityTitle",style: TextDecorations.getNormalTextStyle(context),)))
             .toList(),
