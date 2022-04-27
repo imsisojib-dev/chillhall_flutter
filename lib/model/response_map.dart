@@ -3,7 +3,7 @@ import 'dart:convert';
 class ResponseMap{
   var status ;
   var message;
-  var result;
+  dynamic result;
 
   ResponseMap({this.status,this.message,this.result});
 

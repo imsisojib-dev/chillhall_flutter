@@ -104,7 +104,8 @@ class LoginScreen extends StatelessWidget {
                               ResponseMap apiResult = value as ResponseMap;
                               if(apiResult.message=="1" ||apiResult.message==1){
                                 Fluttertoast.showToast(msg: "Login Successful.");
-                                Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
+                                //Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
+                                Navigator.of(context).pop();
                               }else{
                                 Fluttertoast.showToast(msg: "Login is unsuccessful.");
                               }
