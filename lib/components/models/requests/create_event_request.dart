@@ -17,6 +17,7 @@ class CreateEventRequest {
 
   //additional fields, not mentioned in api
   String? artistCategory;
+  String? artistName;
 
   CreateEventRequest(
       {this.accessToken,

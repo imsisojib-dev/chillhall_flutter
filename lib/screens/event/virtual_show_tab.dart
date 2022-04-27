@@ -7,7 +7,9 @@ import 'package:chillhall_app/components/multiline_textfield.dart';
 import 'package:chillhall_app/components/timepicker_box.dart';
 import 'package:chillhall_app/enums/dialog_type_enum.dart';
 import 'package:chillhall_app/helpers/widget_helper.dart';
+import 'package:chillhall_app/model/artist_model.dart';
 import 'package:chillhall_app/providers/appinfo_provider.dart';
+import 'package:chillhall_app/providers/artist_provider.dart';
 import 'package:chillhall_app/providers/create_event_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -15,10 +17,13 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:provider/provider.dart';
 
 class VirtualShowTab extends StatelessWidget{
-  const VirtualShowTab({Key? key}) : super(key: key);
+  VirtualShowTab({Key? key}) : super(key: key);
+
+  List<String> artistList = [];
 
   @override
   Widget build(BuildContext context) {
+
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -49,12 +54,26 @@ class VirtualShowTab extends StatelessWidget{
                       },
                     ),
                     SizedBox(height: 8,),
-                    BasicDropdownMenuButton(
-                      tittleText: "Artist Name",
-                      hintText: "Select Artist",
-                      isMandatoryField: true,
-                      items: [],
-                    ),
+                    Consumer<ArtistProvider>(builder: (_,artistProvider,child){
+                      artistList.clear();
+                      int i=1;
+                      for(ArtistModel model in Provider.of<ArtistProvider>(context).artistList){
+                        if(model.artistName!=null) artistList.add(model.artistName!+generateWhiteSpce(i));
+                        i++;
+                      }
+                      return BasicDropdownMenuButton(
+                        tittleText: "Artist Name",
+                        hintText: "Select Artist",
+                        isMandatoryField: true,
+                        items: artistList,
+                        initialValue: createEventProvider.createEventRequest.artistName,
+                        onChanged: (value){
+                          var data = createEventProvider.createEventRequest;
+                          data.artistName = value;
+                          createEventProvider.updateCreateEventRequest(data);
+                        },
+                      );
+                    }),
                     SizedBox(height: 8,),
                     BasicDropdownMenuButton(
                       tittleText: "Artist Category",
@@ -189,6 +208,14 @@ class VirtualShowTab extends StatelessWidget{
         )
       ],
     );
+  }
+
+  String generateWhiteSpce(int number) {
+    String space = "";
+    for(int i=0; i<number; i++){
+      space += " ";
+    }
+    return space;
   }
 
 }

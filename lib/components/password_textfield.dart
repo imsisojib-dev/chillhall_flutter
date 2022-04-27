@@ -6,7 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 
 
 class PasswordTextField extends StatefulHookWidget{
-
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
@@ -21,17 +21,17 @@ class PasswordTextField extends StatefulHookWidget{
   ///tittleText: if it is null, then tittle won't be shown.
   ///isPassword is false by default
   ///isPasswordVisible is false by default
-  PasswordTextField({Key? key,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isPasswordVisible=false,this.enableBorderColor=AppColors.white10}) : super(key: key);
+  PasswordTextField({Key? key,this.initialValue,this.height = 55, this.tittleText, this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,this.isPasswordVisible=false,this.enableBorderColor=AppColors.white10}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
-    return _PasswordTextFieldState(height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged,isPasswordVisible: isPasswordVisible, enableBorderColor: enableBorderColor);
+    return _PasswordTextFieldState(initialValue: initialValue,height: height,tittleText: tittleText,additionalTittleText: additionalTittleText,hintText: hintText,controller: controller,inputType: inputType,onChanged: onChanged,isPasswordVisible: isPasswordVisible, enableBorderColor: enableBorderColor);
   }
 
 }
 
 class _PasswordTextFieldState extends State<PasswordTextField>{
-
+  final String? initialValue;
   final String? hintText;
   final String? tittleText;
   final String? additionalTittleText;
@@ -42,7 +42,7 @@ class _PasswordTextFieldState extends State<PasswordTextField>{
   Color enableBorderColor;
   double height;
 
-  _PasswordTextFieldState({required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPasswordVisible,required this.enableBorderColor});
+  _PasswordTextFieldState({this.initialValue,required this.height,this.tittleText,this.additionalTittleText, this.controller, this.inputType, this.hintText,this.onChanged,required this.isPasswordVisible,required this.enableBorderColor});
 
   @override
   void dispose() {
@@ -86,10 +86,11 @@ class _PasswordTextFieldState extends State<PasswordTextField>{
                 const SizedBox(height: 6,),
               ],
             )),
-        TextField(
-          /*onChanged: (value){
+        TextFormField(
+          initialValue: initialValue,
+          onChanged: (value){
             if(onChanged != null) onChanged!(value);
-          },*/
+          },
           scrollPhysics: const BouncingScrollPhysics(),
           maxLines: 1,
           maxLength: null,

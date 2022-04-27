@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:chillhall_app/model/requests/login_request.dart';
 import 'package:chillhall_app/model/response_map.dart';
 import 'package:chillhall_app/model/login_model.dart';
 import 'package:chillhall_app/model/signup_model.dart';
@@ -15,9 +16,7 @@ class AuthProvider extends ChangeNotifier{
   final AuthRepository authRepository;
 
   AuthProvider({required this.sharedPreferences,required this.authRepository}){
-    //check user is logged in or not
-    checkUserDataInCache();
-
+    checkAuthentication();
   }
 
   //flag fields
@@ -25,12 +24,14 @@ class AuthProvider extends ChangeNotifier{
   bool _loginLoading = false;
   bool _authStatus = false;
   UserData? _userData;
+  LoginRequest _loginRequest = LoginRequest();
 
   //get
   bool get registerLoading => _registerLoading;
   bool get loginLoading => _loginLoading;
-  bool get authenticationStatus => _authStatus;
+  bool get authStatus => _authStatus;
   UserData? get userData => _userData;
+  LoginRequest get loginRequest => _loginRequest;
 
   //setters
   updateRegistrationLoader(bool flag){
@@ -48,6 +49,11 @@ class AuthProvider extends ChangeNotifier{
     notifyListeners();
   }
 
+  updateLoginRequest(LoginRequest request){
+    _loginRequest = request;
+    notifyListeners();
+  }
+
   Future<ResponseMap> register(SignUpModel model) async {
     updateRegistrationLoader(true);
     model.accessToken= ApiRepository.accessToken;
@@ -61,16 +67,44 @@ class AuthProvider extends ChangeNotifier{
     return apiResult;
   }
 
-  Future<ResponseMap> login(LoginModel model) async {
+  Future<ResponseMap> login() async {
+    ResponseMap responseMap = ResponseMap();
+    if(_loginRequest.email==null){
+      responseMap.message= "Email can't be empty.";
+      return responseMap;
+    }
+    if(_loginRequest.email!.isEmpty){
+      responseMap.message= "Email can't be empty.";
+      return responseMap;
+    }
+
+    if(_loginRequest.password==null){
+      responseMap.message= "Password can't be empty.";
+      return responseMap;
+    }
+
+    if(_loginRequest.password!.length<6 || _loginRequest.password!.isEmpty){
+      responseMap.message= "Password must be at least 6 characters.";
+      return responseMap;
+    }
+
     updateLoginLoader(true);
-    model.accessToken= ApiRepository.accessToken;
-    ResponseMap apiResult = await authRepository.login(model);
-    updateAuthenticationStatus(apiResult.message=="1" || apiResult.message==1);
+    ResponseMap apiResult = await authRepository.login(_loginRequest);
+    //store data into shared preference
+    _userData = UserData.fromJson(apiResult.result);
+    sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
+    if(apiResult.message=="1" || apiResult.message==1){
+      updateAuthenticationStatus(true);
+    }else{
+      updateAuthenticationStatus(false);
+      apiResult.message = "Failed to login. Please check email & password.";
+    }
+
     updateLoginLoader(false);
     return apiResult;
   }
 
-  void checkUserDataInCache(){
+  void checkAuthentication(){
     var data = sharedPreferences.getString("user_info");
     if(data==null) return;
     _userData = UserData.fromJson(jsonDecode(data));

@@ -37,7 +37,7 @@ class ButtonStroke extends StatelessWidget{
         padding: EdgeInsets.all(0),
         onPressed: (){
 
-          if(checkAuthentication && !Provider.of<AuthProvider>(context,listen: false).authenticationStatus){
+          if(checkAuthentication && !Provider.of<AuthProvider>(context,listen: false).authStatus){
             Navigator.pushNamed(context, Routes.LOGIN);
             return;
           }

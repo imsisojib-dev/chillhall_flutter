@@ -1,3 +1,4 @@
+import 'package:chillhall_app/providers/auth_provider.dart';
 import 'package:chillhall_app/resources/app_strings.dart';
 import 'package:chillhall_app/router/router_helper.dart';
 import 'package:chillhall_app/router/routes.dart';
@@ -5,6 +6,7 @@ import 'package:chillhall_app/theme/dark_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class ChillHall extends StatefulWidget{
   const ChillHall({Key? key}) : super(key: key);
@@ -35,7 +37,7 @@ class _ChillHallState extends State<ChillHall>{
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: AppStrings.APP_NAME,
-          initialRoute: Routes.LOGIN,
+          initialRoute: Provider.of<AuthProvider>(context).authStatus? Routes.MAIN_SCREEN : Routes.LOGIN,
           onGenerateRoute: RouterHelper.router.generator,
           theme: DarkTheme.buildAppDarkTheme(),
         );
