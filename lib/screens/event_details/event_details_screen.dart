@@ -31,6 +31,29 @@ class EventDetailsScreen extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: Container(
+        color: Theme.of(context).primaryColor,
+        padding: EdgeInsets.all(16),
+        child:  Row(
+          children: [
+            Expanded(
+              child: ButtonStroke(
+                buttonText: "Donate",
+                buttonColor: Theme.of(context).primaryColor,
+                buttonTextStyle: TextStyle(color: AppColors.red400),
+              ),
+              flex: 1,
+            ),
+            SizedBox(width: 8,),
+            Expanded(
+              child: ButtonFilled(
+                buttonText: "Buy Ticket",
+                withNavBar: false,),
+              flex: 1,
+            ),
+          ],
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(child: BasicAppBar(),),
@@ -55,29 +78,6 @@ class EventDetailsScreen extends StatelessWidget{
               tittleTextStyle: TextDecorations.getBoldTextStyle(context,fontSize: 18.0),
             ),
           ),
-          SliverToBoxAdapter(child: Container(
-            color: Theme.of(context).primaryColor,
-            padding: EdgeInsets.all(16),
-            child:  Row(
-              children: [
-                Expanded(
-                  child: ButtonStroke(
-                    buttonText: "Donate",
-                    buttonColor: Theme.of(context).primaryColor,
-                    buttonTextStyle: TextStyle(color: AppColors.red400),
-                  ),
-                  flex: 1,
-                ),
-                SizedBox(width: 8,),
-                Expanded(
-                  child: ButtonFilled(
-                    buttonText: "Buy Ticket",
-                    withNavBar: false,),
-                  flex: 1,
-                ),
-              ],
-            ),
-          ),),
           SliverToBoxAdapter(
             child: EventPriceSection(
               htmlData: eventModel?.priceOfEvent,

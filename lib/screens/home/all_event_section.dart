@@ -35,6 +35,7 @@ class AllEventSection extends StatelessWidget{
                       screen: EventDetailsScreen(
                         eventModel: eventProvider.upComingEventList[index],
                       ),
+                      withNavBar: false
                     );
                   },
                 );
