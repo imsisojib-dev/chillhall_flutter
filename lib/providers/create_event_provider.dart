@@ -34,7 +34,7 @@ class CreateEventProvider extends ChangeNotifier{
     if(responseMap?.message == "1"){
       //show success dialog
       WidgetHelper.showAlertDialog(context, "Request Submitted", "Thank you for your Interest or Request, Your submission is successful & Our Team will contact with you within 24hours.", DialogTypeEnum.success);
-      updateCreateEventRequest(CreateEventRequest());
+      clearCreateEventRequestData();
     }else{
       Fluttertoast.showToast(msg: "Failed to upload your content.");
     }
@@ -42,6 +42,25 @@ class CreateEventProvider extends ChangeNotifier{
     _loadingSubmission = false;
     notifyListeners();
 
+  }
+
+  void clearCreateEventRequestData(){
+    _createEventRequest.artistCategory = null;
+    _createEventRequest.artistName = null;
+    _createEventRequest.email = null;
+    _createEventRequest.description = null;
+    _createEventRequest.hearAbout = null;
+    _createEventRequest.contactNumber = null;
+    _createEventRequest.artistBudget = null;
+    _createEventRequest.venueAddress = null;
+    _createEventRequest.endDate = null;
+    _createEventRequest.startDate = null;
+    _createEventRequest.genres = null;
+    _createEventRequest.eventTime = null;
+    _createEventRequest.eventName = null;
+    _createEventRequest.platform = null;
+    _createEventRequest.type = null;
+    notifyListeners();
   }
 
 

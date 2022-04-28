@@ -94,6 +94,9 @@ class AuthProvider extends ChangeNotifier{
     _userData = UserData.fromJson(apiResult.result);
     sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
     if(apiResult.message=="1" || apiResult.message==1){
+      //clearing data
+      _loginRequest.password = null;
+      _loginRequest.email = null;
       updateAuthenticationStatus(true);
     }else{
       updateAuthenticationStatus(false);
@@ -107,9 +110,17 @@ class AuthProvider extends ChangeNotifier{
   void checkAuthentication(){
     var data = sharedPreferences.getString("user_info");
     if(data==null) return;
+    if(data.isEmpty) return;
     _userData = UserData.fromJson(jsonDecode(data));
     if(_userData?.userId!=null) _authStatus = true;
     else _authStatus = false;
+    notifyListeners();
+  }
+
+  void logout(){
+    sharedPreferences.setString("user_info","");
+    _authStatus = false;
+    _userData = null;
     notifyListeners();
   }
 

@@ -15,6 +15,8 @@ class RouterHelper {
 
 //*******Handlers*********
   static final Handler _mainScreenHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => MainScreen());
+  static final Handler _mainEventScreenHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => MainScreen(initialIndex: 1,));
+
   static final Handler _homeHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => const HomeScreen());
   static final Handler _artistProfileHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => const ArtistProfileScreen());
   static final Handler _eventDetailsScreen = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  EventDetailsScreen());
@@ -61,6 +63,9 @@ class RouterHelper {
           return;
         });
     router.define(Routes.MAIN_SCREEN, handler: _mainScreenHandler, transitionType: TransitionType.cupertino);
+    router.define(Routes.MAIN_SCREEN_EVENT, handler: _mainEventScreenHandler, transitionType: TransitionType.cupertino);
+
+
     router.define(Routes.HOME_SCREEN, handler: _homeHandler, transitionType: TransitionType.cupertino);
     router.define(Routes.ARTIST_PROFILE, handler: _artistProfileHandler, transitionType: TransitionType.cupertino);
     router.define(Routes.EVENT_DETAILS_SCREEN, handler: _eventDetailsScreen, transitionType: TransitionType.cupertino);

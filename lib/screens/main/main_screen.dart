@@ -9,12 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 
 class MainScreen extends StatelessWidget{
-  MainScreen({Key? key}) : super(key: key);
+  int? initialIndex;
+  MainScreen({Key? key,this.initialIndex}) : super(key: key);
 
   final PersistentTabController _controller = PersistentTabController();
 
   @override
   Widget build(BuildContext context) {
+    _controller.index = initialIndex??0;
+
     return PersistentTabView(
       context,
       controller: _controller,

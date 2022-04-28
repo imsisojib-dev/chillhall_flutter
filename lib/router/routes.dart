@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 class Routes {
 
   static const String MAIN_SCREEN = '/';
+  static const String MAIN_SCREEN_EVENT = '/event';
   static const String HOME_SCREEN = '/home';
   static const String ARTIST_PROFILE = '/artist-profile';
   static const String EVENT_DETAILS_SCREEN = '/event-details-screen';

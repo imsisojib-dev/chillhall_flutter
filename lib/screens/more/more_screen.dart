@@ -1,8 +1,13 @@
 import 'package:chillhall_app/components/buttons/button_stroke.dart';
+import 'package:chillhall_app/providers/auth_provider.dart';
 import 'package:chillhall_app/router/routes.dart';
+import 'package:chillhall_app/screens/auth/login/login_screen.dart';
 import 'package:chillhall_app/screens/more/profile_info_section.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:provider/provider.dart';
 
 import 'more_item.dart';
 
@@ -32,13 +37,25 @@ class MoreScreen extends StatelessWidget{
                 MoreItem(name: "Privacy Policy",suffix: Icon(Icons.arrow_forward_ios_outlined),route: Routes.MORE_PRIVACY_POLICY,),
                 //MoreItem(name: "Logout",suffix: Icon(Icons.arrow_forward_ios_outlined),style: TextDecorations.getNormalTextStyle(context,color: AppColors.red400),route: Routes.LOGIN,),
                 SizedBox(height: 8,),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 16),
-                  child: ButtonStroke(
-                    //buttonColor: Theme.of(context).primaryColor,
-                    buttonText: "Logout",
-                    width: MediaQuery.of(context).size.width,
-                  ),
+                Consumer<AuthProvider>(
+                  builder: (_,authProvider,child){
+                    return Container(
+                      margin: EdgeInsets.symmetric(horizontal: 16),
+                      child: ButtonStroke(
+                        //buttonColor: Theme.of(context).primaryColor,
+                        buttonText: authProvider.authStatus?"Logout":"Sign In",
+                        width: MediaQuery.of(context).size.width,
+                        function: (){
+                          if(authProvider.authStatus){
+                            //means logged in
+                            authProvider.logout();
+                            Fluttertoast.showToast(msg: "Logout Successful");
+                          }
+                          pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
+                        },
+                      ),
+                    );
+                  },
                 ),
                 SizedBox(height: 40,),
               ],
