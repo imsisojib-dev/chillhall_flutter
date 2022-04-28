@@ -1,4 +1,5 @@
 import 'package:chillhall_app/components/basic_textfield.dart';
+import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/helpers/accesscode_clipper.dart';
 import 'package:chillhall_app/helpers/accesscode_painter.dart';
 import 'package:chillhall_app/helpers/doldurmber_clipper.dart';
@@ -6,6 +7,8 @@ import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:slide_countdown/slide_countdown.dart';
 
 class AccessCodeItem extends StatelessWidget{
   final String? eventName;
@@ -32,6 +35,10 @@ class AccessCodeItem extends StatelessWidget{
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              const SlideCountdownSeparated(
+                duration: const Duration(days: 2),
+              ),
+              SizedBox(height: 8.h,),
               Text(eventName??"Event Name",style: packageNameStyle??TextDecorations.getBoldTextStyle(context,fontSize: 18.0),),
               Text(eventDate??"Sunday, 22 Feb, 2021, 10:00PM"),
               SizedBox(height: 8,),
@@ -50,6 +57,14 @@ class AccessCodeItem extends StatelessWidget{
                     child: Text("12w421",style: TextDecorations.getBoldTextStyle(context),),
                   )
               ),
+              SizedBox(height: 16.h,),
+              ButtonFilled(
+                buttonText: "Submit",
+                width: 200.w,
+                function: (){
+
+                },
+              )
             ],
           ),
         ),
