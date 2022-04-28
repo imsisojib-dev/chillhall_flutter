@@ -39,22 +39,19 @@ class MoreScreen extends StatelessWidget{
                 SizedBox(height: 8,),
                 Consumer<AuthProvider>(
                   builder: (_,authProvider,child){
-                    return Container(
+                    return authProvider.authStatus?Container(
                       margin: EdgeInsets.symmetric(horizontal: 16),
                       child: ButtonStroke(
                         //buttonColor: Theme.of(context).primaryColor,
-                        buttonText: authProvider.authStatus?"Logout":"Sign In",
+                        buttonText: "Logout",
                         width: MediaQuery.of(context).size.width,
                         function: (){
-                          if(authProvider.authStatus){
-                            //means logged in
-                            authProvider.logout();
-                            Fluttertoast.showToast(msg: "Logout Successful");
-                          }
+                          authProvider.logout();
+                          Fluttertoast.showToast(msg: "Logout Successful");
                           pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
                         },
                       ),
-                    );
+                    ):Container();
                   },
                 ),
                 SizedBox(height: 40,),
