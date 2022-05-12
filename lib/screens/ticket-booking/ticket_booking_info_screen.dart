@@ -11,7 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class TicketBookingInfoScreen extends StatefulWidget {
-  const TicketBookingInfoScreen({Key? key}) : super(key: key);
+  final int? timelineIndex;
+  const TicketBookingInfoScreen({Key? key, this.timelineIndex=0}) : super(key: key);
 
   @override
   State<TicketBookingInfoScreen> createState() => _TicketBookingInfoScreenState();
@@ -23,8 +24,9 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
   void initState() {
     super.initState();
 
-    //making timeline index = 0
-    Provider.of<BookingProvider>(context,listen: false).timelineIndex = 0;
+    //updating timeline index
+    //by default value is 0.
+    Provider.of<BookingProvider>(context,listen: false).timelineIndex = widget.timelineIndex!;
 
   }
 
