@@ -1,43 +1,36 @@
+import 'package:chillhall_app/components/timeline/process_timeline.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:timeline_tile/timeline_tile.dart';
 
 const kTileHeight = 50.0;
 
 class TicketBookingTimelineSection extends StatelessWidget{
-  const TicketBookingTimelineSection({Key? key}) : super(key: key);
+  final int timelineIndex;
+  const TicketBookingTimelineSection({Key? key, required this.timelineIndex}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 300,
+      height: 180.h,
       color: Theme.of(context).primaryColor,
-      padding: EdgeInsets.all(16),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("Ticket Booking Procedure", style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 16.0),),
-              Icon(Icons.cancel_outlined),
-            ],
-          ),
-          Expanded(
-            child: TimelineTile(
-              axis: TimelineAxis.horizontal,
-              alignment: TimelineAlign.start,
-              endChild: Container(
-                constraints: const BoxConstraints(
-                  minHeight: 120,
-                ),
-                color: Colors.lightGreenAccent,
-              ),
-              startChild: Container(
-                color: Colors.amberAccent,
-              ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(24.h, 24.h, 24.h, 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Ticket Booking Procedure", style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 20.0),),
+                IconButton(onPressed: (){
+                  Navigator.of(context).pop();
+                }, icon: Icon(CupertinoIcons.clear,size: 24.h,),),
+              ],
             ),
-          )
+          ),
+          ProcessTimelinePage(timelineIndex: timelineIndex,),
         ],
       ),
     );

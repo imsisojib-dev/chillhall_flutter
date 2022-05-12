@@ -4,6 +4,7 @@ import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
+import 'package:chillhall_app/screens/ticket-booking/ticket_booking_info_screen.dart';
 import 'package:chillhall_app/shimmers/concert_slider_shimmer.dart';
 import 'package:chillhall_app/shimmers/listitems/concert_item_shimmer.dart';
 import 'package:flutter/cupertino.dart';
@@ -48,10 +49,10 @@ class _ConcertSliderState extends State<ConcertSlider>{
                   concertFee: sliderProvider.sliders[index].price,
                   concertTime: sliderProvider.sliders[index].duration,
                   imageLink: ApiRepository.imageBaseUrl+"${sliderProvider.sliders[index].image}",
-                  /*function: (){
+                  function: (){
                     //push to event details screen
-                    pushNewScreen(context, screen: EventDetailsScreen(eventData: sliderProvider.sliders[index],));
-                  },*/
+                    pushNewScreen(context, screen: TicketBookingInfoScreen(),withNavBar: false);
+                  },
                 );
               },
             ),

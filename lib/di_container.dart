@@ -1,6 +1,7 @@
 import 'package:chillhall_app/providers/appinfo_provider.dart';
 import 'package:chillhall_app/providers/artist_provider.dart';
 import 'package:chillhall_app/providers/auth_provider.dart';
+import 'package:chillhall_app/providers/booking_provider.dart';
 import 'package:chillhall_app/providers/create_event_provider.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
 import 'package:chillhall_app/providers/slider_provider.dart';
@@ -34,5 +35,6 @@ Future<void> init() async {
   sl.registerFactory(() => EventProvider(eventRepository: sl(),));
   sl.registerFactory(() => AppInfoProvider(appInfoRepository: sl(),));
   sl.registerFactory(() => CreateEventProvider(eventRepository: sl()));
+  sl.registerFactory(() => BookingProvider());
 
 }
