@@ -1,6 +1,8 @@
 import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
+import 'package:chillhall_app/di_container.dart';
 import 'package:chillhall_app/providers/booking_provider.dart';
+import 'package:chillhall_app/repositories/booking_repository.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_basic_info_section.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_payment_section.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_pricing_section.dart';
@@ -8,6 +10,7 @@ import 'package:chillhall_app/screens/ticket-booking/ticket_booking_timelines_se
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
 class TicketBookingInfoScreen extends StatefulWidget {
@@ -20,13 +23,27 @@ class TicketBookingInfoScreen extends StatefulWidget {
 
 class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
 
+  final BookingRepository bookingRepository = sl();
+
   @override
   void initState() {
     super.initState();
 
     //updating timeline index
     //by default value is 0.
-    Provider.of<BookingProvider>(context,listen: false).timelineIndex = widget.timelineIndex!;
+
+  }
+
+  @override
+  void didChangeDependencies() {
+    // TODO: implement didChangeDependencies
+    super.didChangeDependencies();
+
+    WidgetsBinding.instance?.addPostFrameCallback((_){
+
+      Provider.of<BookingProvider>(context,listen: false).timelineIndex = widget.timelineIndex!;
+
+    });
 
   }
 
@@ -47,22 +64,21 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
                   )),
                   SizedBox(width: 8.w,),
                   Expanded(child: ButtonFilled(
-                    buttonText: "Next",
-                    function: (){
-                      bookingProvider.timelineIndex =2;
+                    buttonText: "Pay Now",
+                    function: () async {
+                      //bookingProvider.timelineIndex =2;
+                      String? callbackUrl = await bookingRepository.payNow();
+                      print("CALLBACK: $callbackUrl");
+                      pushNewScreen(context, screen: TicketBookingPaymentSection(
+                        url: callbackUrl
+                      ),
+                        withNavBar: false,
+                      );
                     },
                   )),
                 ],
               ),
-            ): bookingProvider.timelineIndex==2? Container(
-                padding: EdgeInsets.symmetric(vertical: 24.h,horizontal: 24.h),
-                child: ButtonFilled(
-                  buttonText: "Pay Now",
-                  function: (){
-
-                  },
-                )
-            ):Container(
+            ): bookingProvider.timelineIndex==2? Container():Container(
                 padding: EdgeInsets.symmetric(vertical: 24.h,horizontal: 24.h),
                 child: ButtonFilled(
                   buttonText: "Continue",
@@ -76,16 +92,24 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
                   children: [
                     TicketBookingTimelineSection(
                     timelineIndex: bookingProvider.timelineIndex,),
-                    Expanded(
+
+                    if(bookingProvider.timelineIndex==1 || bookingProvider.timelineIndex==2) Expanded(
                       child: CustomScrollView(
                         physics: BouncingScrollPhysics(),
                         slivers: [
-                          if(bookingProvider.timelineIndex==1) SliverToBoxAdapter(child: TicketBookingPricingSection(),)
-                          else if(bookingProvider.timelineIndex==2) SliverToBoxAdapter(child: TicketBookingPaymentSection(),)
-                          else SliverToBoxAdapter(child: TicketBookingBasicInfoSection(),)
+                          SliverToBoxAdapter(child: TicketBookingPricingSection(),),
                         ],
                       ),
                     )
+
+                    else Expanded(
+                        child: CustomScrollView(
+                          physics: BouncingScrollPhysics(),
+                          slivers: [
+                            SliverToBoxAdapter(child: TicketBookingBasicInfoSection(),),
+                          ],
+                        ),
+                      )
 
                   ],
 

@@ -20,6 +20,9 @@ class ApiRepository{
   //get-info
   static const String getInfo = "/ticket/home/getinfo";
 
+  //buy ticket
+  static const String buy_ticket = "/payment/buy-ticket";
+
   //method
   static Uri convertToUri(String endPoint){
     return Uri.parse(baseUrl+endPoint);

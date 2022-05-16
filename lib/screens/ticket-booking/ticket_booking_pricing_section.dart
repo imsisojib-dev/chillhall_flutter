@@ -1,7 +1,14 @@
+import 'package:chillhall_app/components/textbox.dart';
+import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../components/basic_textfield.dart';
 import '../../components/buttons/button_filled.dart';
+import '../../providers/booking_provider.dart';
+import '../../resources/color_resources.dart';
 
 class TicketBookingPricingSection extends StatelessWidget{
   const TicketBookingPricingSection({Key? key}) : super(key: key);
@@ -10,38 +17,57 @@ class TicketBookingPricingSection extends StatelessWidget{
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Text("Pricing Section"),
-          SizedBox(height: 16,),
-          BasicTextField(tittleText: "Event Name",hintText: "Joy Bangla Concert",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Artist Name",hintText: "Shae Gill",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Artist Category",hintText: "select category",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Event Time",hintText: "12:00 PM",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Platform",hintText: "select",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Start Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "End Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Genres",hintText: "select",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Email Address",hintText: "demo@gmail.com",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Contact Number",hintText: "01XXXXXXXX",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "How did you hear about us?",hintText: "your answer",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Requirement Details",hintText: "write here...",additionalTittleText: "(Optional)",),
-          SizedBox(height: 24,),
-          ButtonFilled(buttonText: "I'm Interested",width: MediaQuery.of(context).size.width,),
-          SizedBox(height: 40,),
-        ],
-      ),
+      child: Consumer<BookingProvider>(
+        builder: (_,bookingProvider,child){
+          return Column(
+            children: [
+              TextBox(
+                tittleText: "Event Name",
+                text: bookingProvider.ticketBookingModel.eventName,
+              ),
+              SizedBox(height: 8,),
+              TextBox(
+                tittleText: "Price",
+                text: "${bookingProvider.ticketBookingModel.price} * ${bookingProvider.ticketBookingModel.totalScreen}",
+              ),
+              SizedBox(height: 8,),
+              TextBox(
+                tittleText: "Total Price",
+                text: "${bookingProvider.ticketBookingModel.totalPrice}",
+              ),
+              SizedBox(height: 24,),
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.white10,),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                padding: EdgeInsets.all(8.w),
+                child: Row(
+                  children: [
+                    SizedBox(width: 8.w,),
+                    Expanded(
+                      child: TextField(
+                        controller: TextEditingController(),
+                        decoration: const InputDecoration(
+                          hintText: "Apply Coupon",
+                          border: InputBorder.none, ///for hiding underline
+                        ),
+                      ),),
+                    ButtonFilled(
+                      height: 40,
+                      buttonText: "Apply",
+                      buttonTextStyle: TextDecorations.geSemiBoldTextStyle(context),
+                      buttonColor: AppColors.red400,
+                    )
+
+                  ],
+                ),
+              ),
+              SizedBox(height: 40,),
+            ],
+          );
+        },
+      )
     );
   }
 }

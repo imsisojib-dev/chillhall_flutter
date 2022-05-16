@@ -1,4 +1,7 @@
+import 'package:chillhall_app/components/intl_phone_textfield.dart';
+import 'package:chillhall_app/providers/booking_provider.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 import '../../components/basic_textfield.dart';
 import '../../components/buttons/button_filled.dart';
@@ -10,38 +13,71 @@ class TicketBookingBasicInfoSection extends StatelessWidget{
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Text("Basic Info."),
-          SizedBox(height: 16,),
-          BasicTextField(tittleText: "Event Name",hintText: "Joy Bangla Concert",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Artist Name",hintText: "Shae Gill",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Artist Category",hintText: "select category",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Event Time",hintText: "12:00 PM",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Platform",hintText: "select",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Start Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "End Date",hintText: "dd/mm/yyyy",additionalTittleText: "(Optional)",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Genres",hintText: "select",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Email Address",hintText: "demo@gmail.com",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Contact Number",hintText: "01XXXXXXXX",isMandatoryField: true,),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "How did you hear about us?",hintText: "your answer",),
-          SizedBox(height: 8,),
-          BasicTextField(tittleText: "Requirement Details",hintText: "write here...",additionalTittleText: "(Optional)",),
-          SizedBox(height: 24,),
-          ButtonFilled(buttonText: "I'm Interested",width: MediaQuery.of(context).size.width,),
-          SizedBox(height: 40,),
-        ],
-      ),
+      child: Consumer<BookingProvider>(
+        builder: (_,bookingProvider,child){
+          return Column(
+            children: [
+              BasicTextField(
+                tittleText: "Quantity",
+                hintText: "Quantity",
+                initialValue: bookingProvider.ticketBookingModel.totalScreen,
+                onChanged: (value){
+                  var data = bookingProvider.ticketBookingModel;
+                  data.totalScreen = value;
+                  bookingProvider.updateTicketBookingModel(data);
+                },
+              ),
+              SizedBox(height: 8,),
+              BasicTextField(
+                tittleText: "Full Name",
+                hintText: "Full Name",
+                initialValue: bookingProvider.ticketBookingModel.fullName,
+                onChanged: (value){
+                  var data = bookingProvider.ticketBookingModel;
+                  data.fullName = value;
+                  bookingProvider.updateTicketBookingModel(data);
+                },
+              ),
+              SizedBox(height: 8,),
+              BasicTextField(
+                tittleText: "Email Address",
+                hintText: "Email Address",
+                initialValue: bookingProvider.ticketBookingModel.emailAddress,
+                onChanged: (value){
+                  var data = bookingProvider.ticketBookingModel;
+                  data.emailAddress = value;
+                  bookingProvider.updateTicketBookingModel(data);
+                },
+              ),
+              SizedBox(height: 8,),
+              BasicTextField(
+                tittleText: "Age",
+                hintText: "Age",
+                initialValue: bookingProvider.ticketBookingModel.age,
+                onChanged: (value){
+                  var data = bookingProvider.ticketBookingModel;
+                  data.age = value;
+                  bookingProvider.updateTicketBookingModel(data);
+                },
+              ),
+              SizedBox(height: 8,),
+              IntlPhoneTextField(
+                tittleText: "Phone Number",
+                hintText: "Phone Number",
+                initialPhoneNumber: bookingProvider.ticketBookingModel.phoneNumber,
+                initialCountryCode: bookingProvider.ticketBookingModel.countryCode,
+                onChanged: (code,phoneNumber){
+                  var data = bookingProvider.ticketBookingModel;
+                  data.phoneNumber = phoneNumber;
+                  data.countryCode = code;
+                  bookingProvider.updateTicketBookingModel(data);
+                },
+              ),
+              SizedBox(height: 40,),
+            ],
+          );
+        },
+      )
     );
   }
 }
