@@ -18,7 +18,7 @@ class RouterHelper {
   static final Handler _mainEventScreenHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => MainScreen(initialIndex: 1,));
 
   static final Handler _homeHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => const HomeScreen());
-  static final Handler _artistProfileHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => const ArtistProfileScreen());
+  static final Handler _artistProfileHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) => ArtistProfileScreen());
   static final Handler _eventDetailsScreen = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  EventDetailsScreen());
   static final Handler _movieDetailsScreenHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  const MovieDetailsScreen());
   static final Handler _loginHandler = Handler(handlerFunc: (context, Map<String, dynamic> params) =>  LoginScreen());

@@ -1,10 +1,13 @@
 import 'package:chillhall_app/components/appbar/basic_appbar.dart';
+import 'package:chillhall_app/components/artist-you-may-like/artist_you_may_like_section.dart';
 import 'package:chillhall_app/components/html_paragraph_text.dart';
 import 'package:chillhall_app/components/imageview/cover_photo.dart';
 import 'package:chillhall_app/components/imageview/circular_imageview.dart';
 import 'package:chillhall_app/components/sliders/artist_profile_slider.dart';
+import 'package:chillhall_app/di_container.dart';
 import 'package:chillhall_app/model/artist_model.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
+import 'package:chillhall_app/repositories/artist_repository.dart';
 import 'package:chillhall_app/screens/home/consert_slider.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
 import 'package:chillhall_app/resources/app_strings.dart';
@@ -20,7 +23,9 @@ import '../../components/video-player/chillhall_video_player.dart';
 
 class ArtistProfileScreen extends StatelessWidget{
   final ArtistModel? artistModel;
-  const ArtistProfileScreen({Key? key, this.artistModel}) : super(key: key);
+  ArtistProfileScreen({Key? key, this.artistModel}) : super(key: key);
+
+  final ArtistRepository artistRepository = sl();
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +76,23 @@ class ArtistProfileScreen extends StatelessWidget{
             ),
           ),
           SliverToBoxAdapter(
-            child: HireAnArtistSection(
-              tittleText: "Artist may you like",)
+            child: FutureBuilder(
+              future: artistRepository.getArtistYouMayLike(context),
+              builder: (_,AsyncSnapshot response){
+                if(response.connectionState == ConnectionState.done){
+
+                  if(response.hasData && response.data!=null){
+                    return ArtistYouMayLikeSection(
+                      tittleText: "Artist may you like",
+                      artistList: response.data,
+                    );
+                  }
+
+                }
+
+                return Container();
+              },
+            )
             ,),
 
         ],

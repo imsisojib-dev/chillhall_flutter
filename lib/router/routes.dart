@@ -64,7 +64,7 @@ class RouteFinder{
   static Widget findRoute(String route){
     switch(route){
       case Routes.EVENT_DETAILS_SCREEN: return EventDetailsScreen();
-      case Routes.ARTIST_PROFILE: return const ArtistProfileScreen();
+      case Routes.ARTIST_PROFILE: return ArtistProfileScreen();
       case Routes.MOVIE_DETAILS_SCREEN: return const MovieDetailsScreen();
       case Routes.HOW_TO_HOST_SHOW: return const HostShowScreen();
       case Routes.HOW_TO_BUY_TICKET: return const BuyTicketScreen();
