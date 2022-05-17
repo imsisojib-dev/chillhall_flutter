@@ -91,9 +91,9 @@ class AuthProvider extends ChangeNotifier{
     updateLoginLoader(true);
     ResponseMap apiResult = await authRepository.login(_loginRequest);
     //store data into shared preference
-    _userData = UserData.fromJson(apiResult.result);
-    sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
     if(apiResult.message=="1" || apiResult.message==1){
+      _userData = UserData.fromJson(apiResult.result);
+      sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
       //clearing data
       _loginRequest.password = null;
       _loginRequest.email = null;

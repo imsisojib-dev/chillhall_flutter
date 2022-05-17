@@ -3,9 +3,7 @@ import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/components/imageview/circular_imageview.dart';
 import 'package:chillhall_app/components/password_textfield.dart';
 import 'package:chillhall_app/enums/imagetype_enum.dart';
-import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/resources/images.dart';
-import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
