@@ -37,7 +37,7 @@ class ArtistProvider with ChangeNotifier{
   void getTop10Artist() async{
     _loadingTop10Artist = true;
     notifyListeners();
-    List<ArtistModel>? parsedSliders = await artistRepository.getArtists();
+    List<ArtistModel>? parsedSliders = await artistRepository.getTop10Artist();
     if(parsedSliders!=null){
       for (var item in parsedSliders){
         _top10ArtistList.add(item);
