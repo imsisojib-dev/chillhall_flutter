@@ -6,6 +6,7 @@ import 'package:chillhall_app/components/imageview/circular_imageview.dart';
 import 'package:chillhall_app/components/imageview/cover_photo.dart';
 import 'package:chillhall_app/components/row_item.dart';
 import 'package:chillhall_app/components/sliders/artist_profile_slider.dart';
+import 'package:chillhall_app/components/video-player/chillhall_video_player.dart';
 import 'package:chillhall_app/model/event_model.dart';
 import 'package:chillhall_app/model/slider_model.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
@@ -22,6 +23,7 @@ import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:video_player/video_player.dart';
 
 
 class EventDetailsScreen extends StatelessWidget{
@@ -96,13 +98,8 @@ class EventDetailsScreen extends StatelessWidget{
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Trailer Video",style: TextDecorations.getBoldTextStyle(context,fontSize: 16.0),),
-                SizedBox(height: 4,),
-                Stack(
-                  children: [
-                    Image.asset(AppImages.videoPreview),
-                    Positioned(child: Icon(Icons.play_arrow,size: 60,),left: 0,right: 0,bottom: 0,top: 0,),
-                  ],
-                ),
+                SizedBox(height: 8.h,),
+                ChillHallVideoPlayer(videoId: eventModel?.trailerVideo,),
               ],
             )
           ),),

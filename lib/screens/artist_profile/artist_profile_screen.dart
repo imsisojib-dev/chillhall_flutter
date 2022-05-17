@@ -15,6 +15,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../components/paragraph_section.dart';
+import '../../components/video-player/chillhall_video_player.dart';
 
 class ArtistProfileScreen extends StatelessWidget{
   final ArtistModel? artistModel;
@@ -51,12 +52,7 @@ class ArtistProfileScreen extends StatelessWidget{
           ),
           SliverToBoxAdapter(child: Padding(
             padding: EdgeInsets.all(16),
-            child: Stack(
-              children: [
-                Image.asset(AppImages.videoPreview),
-                Positioned(child: Icon(Icons.play_arrow,size: 60,),left: 0,right: 0,bottom: 0,top: 0,),
-              ],
-            ),
+            child: ChillHallVideoPlayer(videoId: artistModel?.promoVideo,),
           ),),
           SliverToBoxAdapter(
             child: HtmlParagraphText(

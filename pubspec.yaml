@@ -60,6 +60,9 @@ dependencies:
   intl_phone_field: ^2.1.0
   flutter_screenutil: ^5.3.1  #adapting screen sized
   webview_flutter: ^3.0.4
+  video_player: ^2.4.2
+  share_plus: ^4.0.4  #Share.share('check out my website https://example.com');
+  vimeo_player_flutter: ^0.0.3+2
 
 dev_dependencies:
   flutter_test:
