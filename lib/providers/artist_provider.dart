@@ -7,14 +7,19 @@ class ArtistProvider with ChangeNotifier{
 
   ArtistProvider({required this.artistRepository}){
     getArtists();
+    getTop10Artist();
   }
 
   List<ArtistModel> _artistList = [];
+  List<ArtistModel> _top10ArtistList = [];
   bool _loadingArtist = false;
+  bool _loadingTop10Artist = false;
 
   //getters
   List<ArtistModel> get artistList => _artistList;
+  List<ArtistModel> get top10ArtistList => _top10ArtistList;
   bool get loadingArtist => _loadingArtist;
+  bool get loadingTop10Artist => _loadingTop10Artist;
 
   void getArtists() async{
     _loadingArtist = true;
@@ -26,6 +31,19 @@ class ArtistProvider with ChangeNotifier{
       }
     }
     _loadingArtist = false;
+    notifyListeners();
+  }
+
+  void getTop10Artist() async{
+    _loadingTop10Artist = true;
+    notifyListeners();
+    List<ArtistModel>? parsedSliders = await artistRepository.getArtists();
+    if(parsedSliders!=null){
+      for (var item in parsedSliders){
+        _top10ArtistList.add(item);
+      }
+    }
+    _loadingTop10Artist = false;
     notifyListeners();
   }
 

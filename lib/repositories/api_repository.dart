@@ -8,6 +8,7 @@ class ApiRepository{
 
   //artist
   static const String artist_list = "/ticket/home/all-artists";
+  static const String top_10_artist_list = "/ticket/home/top-10-artists";
 
   //tickets
   static const String home_sliders = "/ticket/home/sliders";

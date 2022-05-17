@@ -19,4 +19,18 @@ class ArtistRepository{
       return null;
     }
   }
+
+  Future<List<ArtistModel>?> getTop10Artist() async {
+    var body = {
+      "access_token": "dRYWYLrWJpu9d3FUby6fDMF6b4PF2VkcRrDNL3FT3byqLfT6PGD3jrAPWntf7mT5G96YwMcwTghxSMF4hy79e_"
+    };
+    Response response = await http.post(ApiRepository.convertToUri(ApiRepository.top_10_artist_list),body: body,);
+    if(response.statusCode==200){
+      return (json.decode(response.body) as List).map((i) =>
+          ArtistModel.fromJson(i)).toList();
+    }else{
+      return null;
+    }
+  }
+
 }
