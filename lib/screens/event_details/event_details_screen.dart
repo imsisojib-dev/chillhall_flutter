@@ -23,6 +23,7 @@ import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 
@@ -58,7 +59,15 @@ class EventDetailsScreen extends StatelessWidget{
       ),
       body: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: BasicAppBar(),),
+          SliverToBoxAdapter(
+            child: BasicAppBar(
+              suffix: Row(children: [
+                IconButton(onPressed: (){
+                  Share.share('Hey, checkout ${eventModel?.eventTitle} event on ChillHall. For more visit: ${ApiRepository.baseUrl}/event-details/${eventModel?.eventSlug}');
+                }, icon: Icon(Icons.share),)
+              ],),
+            ),
+          ),
           SliverToBoxAdapter(
             child: CoverPhoto(
               imageUrl: ApiRepository.imageBaseUrl+"${eventModel?.image}",

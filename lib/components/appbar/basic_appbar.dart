@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 class BasicAppBar extends StatelessWidget{
   final String tittle;
-  const BasicAppBar({Key? key, this.tittle="Back",}) : super(key: key);
+  final Widget? suffix;
+  const BasicAppBar({Key? key, this.tittle="Back", this.suffix,}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +24,7 @@ class BasicAppBar extends StatelessWidget{
               SizedBox(width: 16,),
               Text(tittle,style: Theme.of(context).textTheme.bodyText1,),
             ],),
-            Row(children: [
-              Icon(Icons.share),
-              SizedBox(width: 16,),
-
-            ],),
+            suffix??Container(),
           ],
         ),
       ),
