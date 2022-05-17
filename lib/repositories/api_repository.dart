@@ -14,6 +14,7 @@ class ApiRepository{
 
   //tickets
   static const String home_sliders = "/ticket/home/sliders";
+  static const String ticket_lists = "/payment/ticket-list";
 
   //events
   static const String upcoming_events = "/ticket/home/upcoming-events";

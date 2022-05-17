@@ -7,7 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TicketItem extends StatelessWidget{
-  const TicketItem({Key? key}) : super(key: key);
+  final String? date;
+  final String? eventName;
+  final String? artistName;
+  final String? platform;
+  final String? status;
+  final String? amount;
+  const TicketItem({Key? key, this.date, this.eventName, this.artistName, this.platform, this.status, this.amount}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +29,13 @@ class TicketItem extends StatelessWidget{
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("07-05-2022",style: TextDecorations.getNormalTextStyle(context,color: Colors.blue,fontSize: 14.0),),
-                    Text("Gane Gane Miluk Pran",style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 18.0),),
-                    Text("Artist: Ramita Ray Chowdhury",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
-                    Text("Platform: Zoom",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
+                    Text(date??"",style: TextDecorations.getNormalTextStyle(context,color: Colors.blue,fontSize: 14.0),),
+                    Text(eventName??"",style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 18.0),),
+                    Text(artistName??"",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
+                    Text("Platform: $platform",style: TextDecorations.getNormalTextStyle(context,color: AppColors.white25,fontSize: 14.0),),
                     SizedBox(height: 8.h,),
                     ButtonFilled(
-                      buttonText: "pending",
+                      buttonText: status??"",
                       buttonColor: Color(0x80FFCA2C),
                       height: 24,
                       width: 70,
@@ -43,7 +49,7 @@ class TicketItem extends StatelessWidget{
                 //mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text("\$10",style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 18.0),),
+                  Text(amount??"",style: TextDecorations.geSemiBoldTextStyle(context,fontSize: 18.0),),
                 ],),
               SizedBox(height: 4,),
             ],
