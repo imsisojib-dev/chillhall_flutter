@@ -9,6 +9,8 @@ import 'package:http/http.dart';
 
 import 'package:http/http.dart' as http;
 
+import '../model/requests/update_profile_request.dart';
+
 class AuthRepository{
 
   Future<ResponseMap> signup(SignUpModel model) async {
@@ -33,4 +35,19 @@ class AuthRepository{
       return ResponseMap(message: 2);
     }
   }
+
+  Future<ResponseMap> updateProfile(UpdateProfileRequest model) async {
+    print(model.toJson());
+    var headers = {
+      "Content-Type": "application/json",
+    };
+    model.accessToken= ApiRepository.accessToken;
+    Response response = await http.post(ApiRepository.convertToUri(ApiRepository.update_profile),body: json.encode(model.toJson()),headers: headers);
+    if(response.statusCode==200){
+      return ResponseMap.fromString(response.body);
+    }else{
+      return ResponseMap(message: 2);
+    }
+  }
+
 }

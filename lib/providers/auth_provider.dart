@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:chillhall_app/model/requests/login_request.dart';
+import 'package:chillhall_app/model/requests/update_profile_request.dart';
 import 'package:chillhall_app/model/response_map.dart';
 import 'package:chillhall_app/model/login_model.dart';
 import 'package:chillhall_app/model/signup_model.dart';
@@ -9,6 +10,7 @@ import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/repositories/auth_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthProvider extends ChangeNotifier{
@@ -23,15 +25,19 @@ class AuthProvider extends ChangeNotifier{
   bool _registerLoading = false;
   bool _loginLoading = false;
   bool _authStatus = false;
+  bool _loadingUpdateProfile = false;
   UserData? _userData;
   LoginRequest _loginRequest = LoginRequest();
+  UpdateProfileRequest _updateProfileRequest = UpdateProfileRequest();
 
   //get
   bool get registerLoading => _registerLoading;
   bool get loginLoading => _loginLoading;
   bool get authStatus => _authStatus;
+  bool get loadingUpdateProfile => _loadingUpdateProfile;
   UserData? get userData => _userData;
   LoginRequest get loginRequest => _loginRequest;
+  UpdateProfileRequest get profileUpdateRequest => _updateProfileRequest;
 
   //setters
   updateRegistrationLoader(bool flag){
@@ -44,6 +50,11 @@ class AuthProvider extends ChangeNotifier{
     notifyListeners();
   }
 
+  updateProfileUpdateLoading(bool flag){
+    _loadingUpdateProfile = flag;
+    notifyListeners();
+  }
+
   updateAuthenticationStatus(bool flag){
     _authStatus = flag;
     notifyListeners();
@@ -51,6 +62,11 @@ class AuthProvider extends ChangeNotifier{
 
   updateLoginRequest(LoginRequest request){
     _loginRequest = request;
+    notifyListeners();
+  }
+
+  updateProfileRequest(UpdateProfileRequest request){
+    _updateProfileRequest = request;
     notifyListeners();
   }
 
@@ -107,8 +123,65 @@ class AuthProvider extends ChangeNotifier{
     return apiResult;
   }
 
+  Future<void> updateProfile() async {
+
+    //setting email
+    _updateProfileRequest.email = _userData?.email;
+    _updateProfileRequest.userId = _userData?.userId;
+
+    if(_updateProfileRequest.name==null){
+      Fluttertoast.showToast(msg: "Name can't be empty.");
+      return;
+    }
+    if(_updateProfileRequest.name!.isEmpty){
+      Fluttertoast.showToast(msg: "Name can't be empty.");
+      return;
+    }
+
+    if(_updateProfileRequest.email==null){
+      Fluttertoast.showToast(msg: "Email can't be empty.");
+      return;
+    }
+    if(_updateProfileRequest.email!.isEmpty){
+      Fluttertoast.showToast(msg: "Email can't be empty.");
+      return;
+    }
+
+    if(_updateProfileRequest.password==null){
+      Fluttertoast.showToast(msg: "New password can't be empty.");
+      return;
+    }
+    if(_updateProfileRequest.email!.isEmpty){
+      Fluttertoast.showToast(msg: "New Password can't be empty.");
+      return;
+    }
+
+    if(_updateProfileRequest.password != _updateProfileRequest.confimrPassword){
+      Fluttertoast.showToast(msg: "Password does not match!");
+      return;
+    }
+
+    updateProfileUpdateLoading(true);
+
+    ResponseMap apiResult = await authRepository.updateProfile(_updateProfileRequest);
+
+    if(apiResult.message==1 || apiResult.message=="1"){
+      Fluttertoast.showToast(msg: "Profile Updated Successfully.");
+
+      _userData?.name = _updateProfileRequest.name;
+      _userData?.email = _updateProfileRequest.email;
+      sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
+      _updateProfileRequest = UpdateProfileRequest();
+    }
+    else Fluttertoast.showToast(msg: "Failed to update profile.");
+
+    updateProfileUpdateLoading(false);
+    return;
+  }
+
   void checkAuthentication(){
     var data = sharedPreferences.getString("user_info");
+    print("Local User Data: $data");
     if(data==null) return;
     if(data.isEmpty) return;
     _userData = UserData.fromJson(jsonDecode(data));
