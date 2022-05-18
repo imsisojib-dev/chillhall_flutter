@@ -63,6 +63,7 @@ class _IntlPhoneTextFieldState extends State<IntlPhoneTextField>{
           borderRadius: BorderRadius.circular(10),
         ),
         decoration: InputDecoration(
+          counterText: "",
           contentPadding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
           isDense: true,
           enabledBorder: OutlineInputBorder(
@@ -95,3 +96,4 @@ class _IntlPhoneTextFieldState extends State<IntlPhoneTextField>{
   }
 
 }
+
