@@ -115,9 +115,16 @@ class WidgetHelper{
           ),
           content: Text(body, textAlign: TextAlign.center,style: TextDecorations.getNormalTextStyle(context),),
           actions: <Widget>[
-            ButtonFilled(
-              buttonText: "Ok",
-              function: () => Navigator.of(context).pop(),
+            Center(
+              child: Column(
+                children: [
+                  ButtonFilled(
+                    buttonText: "Ok",
+                    function: () => Navigator.of(context).pop(),
+                  ),
+                  SizedBox(height: 4.h,),
+                ],
+              ),
             )
           ],
         );

@@ -68,7 +68,7 @@ class RouteFinder{
       case Routes.MOVIE_DETAILS_SCREEN: return const MovieDetailsScreen();
       case Routes.HOW_TO_HOST_SHOW: return const HostShowScreen();
       case Routes.HOW_TO_BUY_TICKET: return const BuyTicketScreen();
-      case Routes.FIND_YOUR_TICKET: return const FindTicketScreen();
+      case Routes.FIND_YOUR_TICKET: return FindTicketScreen();
       case Routes.MORE_PACKAGES: return const PackageScreen();
       case Routes.MORE_VOUCHERS: return const VoucherCardScreen();
       case Routes.MORE_ABOUT_US: return const AboutUsScreen();

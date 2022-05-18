@@ -64,4 +64,20 @@ class EventRepository{
     }
   }
 
+  Future<String?> findTicket(BuildContext context,String emailAddress) async {
+    Map<String,dynamic> body = {
+      "access_token": "dRYWYLrWJpu9d3FUby6fDMF6b4PF2VkcRrDNL3FT3byqLfT6PGD3jrAPWntf7mT5G96YwMcwTghxSMF4hy79e_",
+      "email_address": emailAddress,
+    };
+    print("Find Token Request: ${jsonEncode(body)}");
+    Response response = await http.post(ApiRepository.convertToUri(ApiRepository.find_ticket_token),body: jsonEncode(body),);
+    Map<String,dynamic> map = json.decode(response.body);
+    print("Find Token Response: $map");
+    if(map.containsKey("token")){
+      return map["token"] as String?;
+    }else {
+      return null;
+    }
+  }
+
 }
