@@ -75,10 +75,8 @@ class AuthProvider extends ChangeNotifier{
     model.accessToken= ApiRepository.accessToken;
     ResponseMap apiResult = await authRepository.signup(model);
 
-    //store data into shared preference
-    _userData = UserData.fromJson(apiResult.result);
-    sharedPreferences.setString("user_info", jsonEncode(_userData?.toJson()));
-    updateAuthenticationStatus(apiResult.message=="1" || apiResult.message==1);
+    _loginRequest.password = null;
+    _loginRequest.email = null;
     updateRegistrationLoader(false);
     return apiResult;
   }

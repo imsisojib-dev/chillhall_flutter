@@ -111,10 +111,10 @@ class SignUpScreen extends StatelessWidget{
                           ).then((value) {
                             ResponseMap apiResult = value as ResponseMap;
                             if(apiResult.message=="1" ||apiResult.message==1){
-                              Fluttertoast.showToast(msg: "Registration Successful.");
-                              Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
+                              Fluttertoast.showToast(msg: "Registration Successful. Please login now.",backgroundColor: Colors.green,toastLength: Toast.LENGTH_LONG);
+                              Navigator.of(context).pop();
                             }else{
-                              Fluttertoast.showToast(msg: "Registration is unsuccessful.");
+                              Fluttertoast.showToast(msg: "Registration is unsuccessful.",backgroundColor: Colors.redAccent);
                             }
                           });
                         },
