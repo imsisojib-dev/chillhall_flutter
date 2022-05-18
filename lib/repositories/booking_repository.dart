@@ -18,8 +18,6 @@ class BookingRepository{
     var headers = {
       "Content-Type": "application/json",
     };
-    model.accessToken= ApiRepository.accessToken;
-    print("Booking Body: ${jsonEncode(model.toJson())}");
     http.Response response = await http.post(ApiRepository.convertToUri(ApiRepository.buy_ticket),body: json.encode(model.toJson()),headers: headers);
     if(response.statusCode==200){
       try{
