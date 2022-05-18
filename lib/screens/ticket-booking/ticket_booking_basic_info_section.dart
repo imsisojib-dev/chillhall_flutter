@@ -22,8 +22,17 @@ class TicketBookingBasicInfoSection extends StatelessWidget{
                 hintText: "Quantity",
                 initialValue: bookingProvider.ticketBookingModel.totalScreen,
                 onChanged: (value){
+                  if(value.isEmpty) return;
                   var data = bookingProvider.ticketBookingModel;
                   data.totalScreen = value;
+                  //also set total amount
+                  try{
+                    int screen = int.parse(value);
+                    int price = int.parse(data.price!);
+                    data.totalAmount = screen*price;
+                  }catch(e){
+                    data.totalAmount = 0;
+                  }
                   bookingProvider.updateTicketBookingModel(data);
                 },
               ),

@@ -88,7 +88,7 @@ class _IntlPhoneTextFieldState extends State<IntlPhoneTextField>{
         ),
         //style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
         onCountryChanged: (selectionData) {
-          if(widget.onChanged!=null) widget.onChanged!(selectionData.countryCode!,selectionData.countryISOCode!);
+          if(widget.onChanged!=null) widget.onChanged!(selectionData.countryISOCode!,selectionData.number!);
         },
       ),
     ],);

@@ -33,7 +33,7 @@ class TicketBookingPricingSection extends StatelessWidget{
               SizedBox(height: 8,),
               TextBox(
                 tittleText: "Total Price",
-                text: "${bookingProvider.ticketBookingModel.totalPrice}",
+                text: "${bookingProvider.ticketBookingModel.totalAmount}",
               ),
               SizedBox(height: 24,),
               Container(

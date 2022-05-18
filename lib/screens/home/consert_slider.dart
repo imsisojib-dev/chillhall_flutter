@@ -1,8 +1,12 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chillhall_app/components/sliders/consert_item.dart';
+import 'package:chillhall_app/providers/auth_provider.dart';
+import 'package:chillhall_app/providers/booking_provider.dart';
 import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
+import 'package:chillhall_app/router/routes.dart';
+import 'package:chillhall_app/screens/auth/login/login_screen.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_info_screen.dart';
 import 'package:chillhall_app/shimmers/concert_slider_shimmer.dart';
@@ -50,6 +54,22 @@ class _ConcertSliderState extends State<ConcertSlider>{
                   concertTime: sliderProvider.sliders[index].duration,
                   imageLink: ApiRepository.imageBaseUrl+"${sliderProvider.sliders[index].image}",
                   function: (){
+                    //check user logged in or not
+                    if(Provider.of<AuthProvider>(context,listen: false).userData?.userId ==null){
+                      //user not logged in.
+                      pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
+                      return;
+                    }
+                    //set details for booking
+                    var data = Provider.of<BookingProvider>(context,listen: false).ticketBookingModel;
+                    data.price = sliderProvider.sliders[index].price;
+                    data.eventId = sliderProvider.sliders[index].sliderId;
+                    data.eventName = sliderProvider.sliders[index].text;
+
+                    data.emailAddress = Provider.of<AuthProvider>(context,listen: false).userData?.email;
+                    data.fullName = Provider.of<AuthProvider>(context,listen: false).userData?.name;
+
+                    Provider.of<BookingProvider>(context,listen: false).updateTicketBookingModel(data);
                     //push to event details screen
                     pushNewScreen(context, screen: TicketBookingInfoScreen(),withNavBar: false);
                   },

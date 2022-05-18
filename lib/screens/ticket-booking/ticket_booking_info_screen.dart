@@ -10,6 +10,7 @@ import 'package:chillhall_app/screens/ticket-booking/ticket_booking_timelines_se
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 
@@ -24,6 +25,7 @@ class TicketBookingInfoScreen extends StatefulWidget {
 class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
 
   final BookingRepository bookingRepository = sl();
+  bool loadingTicketBooking = false;
 
   @override
   void initState() {
@@ -63,14 +65,29 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
                     },
                   )),
                   SizedBox(width: 8.w,),
-                  Expanded(child: ButtonFilled(
+                  Expanded(child: loadingTicketBooking? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CircularProgressIndicator()
+                    ],
+                  ):ButtonFilled(
                     buttonText: "Pay Now",
                     function: () async {
                       //bookingProvider.timelineIndex =2;
-                      String? callbackUrl = await bookingRepository.payNow();
+                      setState(() {
+                        loadingTicketBooking = true;
+                      });
+                      String? callbackUrl = await bookingRepository.payNow(context,bookingProvider.ticketBookingModel);
                       print("CALLBACK: $callbackUrl");
+                      setState(() {
+                        loadingTicketBooking = false;
+                      });
+                      if(callbackUrl==null || callbackUrl.isEmpty){
+                        Fluttertoast.showToast(msg: "Failed to generate payment. Please try again later.");
+                        return;
+                      }
                       pushNewScreen(context, screen: TicketBookingPaymentSection(
-                        url: callbackUrl
+                          url: callbackUrl
                       ),
                         withNavBar: false,
                       );
