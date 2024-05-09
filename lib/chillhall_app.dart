@@ -33,7 +33,7 @@ class _ChillHallState extends State<ChillHall>{
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       designSize: const Size(360,800),
-      builder: () {
+      builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: AppStrings.APP_NAME,

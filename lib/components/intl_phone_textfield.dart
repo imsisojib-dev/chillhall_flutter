@@ -55,10 +55,10 @@ class _IntlPhoneTextFieldState extends State<IntlPhoneTextField>{
         //controller: widget.controller,
         initialValue: widget.initialPhoneNumber,
         initialCountryCode: widget.initialCountryCode,
-        dropDownIcon: const Icon(
-          Icons.arrow_drop_down,
-          color: Colors.blueGrey,
-        ),
+        // dropdownIcon: const Icon(
+        //   Icons.arrow_drop_down,
+        //   color: Colors.blueGrey,
+        // ),
         dropdownDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
         ),
@@ -89,7 +89,7 @@ class _IntlPhoneTextFieldState extends State<IntlPhoneTextField>{
         ),
         //style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
         onCountryChanged: (selectionData) {
-          if(widget.onChanged!=null) widget.onChanged!(selectionData.countryISOCode!,selectionData.number!);
+          if(widget.onChanged!=null) widget.onChanged!(selectionData.code);
         },
       ),
     ],);

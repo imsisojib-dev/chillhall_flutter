@@ -93,16 +93,17 @@ class LoginScreen extends StatelessWidget {
                             width: MediaQuery.of(context).size.width,height: 40,
                             checkAuthentication: false,
                             function: (){
-                              authProvider.login().then((value) {
-                                ResponseMap apiResult = value as ResponseMap;
-                                if(apiResult.message=="1" ||apiResult.message==1){
-                                  Fluttertoast.showToast(msg: "Login Successful.");
-                                  //Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
-                                  Navigator.of(context).pop();
-                                }else{
-                                  Fluttertoast.showToast(msg: apiResult.message);
-                                }
-                              });
+                              Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN, (route) => false);
+
+                              // authProvider.login().then((value) {
+                              //   ResponseMap apiResult = value as ResponseMap;
+                              //   if(apiResult.message=="1" ||apiResult.message==1){
+                              //     Fluttertoast.showToast(msg: "Login Successful.");
+                              //     Navigator.of(context).pop();
+                              //   }else{
+                              //     Fluttertoast.showToast(msg: apiResult.message);
+                              //   }
+                              // });
                             },
                           ):Center(child: CircularProgressIndicator()),
                           SizedBox(height: 24,),

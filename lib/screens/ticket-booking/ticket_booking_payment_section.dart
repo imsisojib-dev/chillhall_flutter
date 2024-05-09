@@ -16,9 +16,30 @@ class TicketBookingPaymentSection extends StatefulWidget{
 }
 
 class _TicketBookingPaymentSectionState extends State<TicketBookingPaymentSection> {
+  WebViewController? webViewController;
 
   @override
   void initState() {
+    webViewController = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(const Color(0x00000000))
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (int progress) {
+            // Update loading bar.
+          },
+          onPageStarted: (String url) {},
+          onPageFinished: (String url) {},
+          onWebResourceError: (WebResourceError error) {},
+          onNavigationRequest: (NavigationRequest request) {
+            // if (request.url.startsWith('https://www.youtube.com/')) {
+            //   return NavigationDecision.prevent;
+            // }
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse('https://sandbox.sslcommerz.com/EasyCheckOut/testcde976302a42292a9854cbedd764758079c'));
     super.initState();
     // Enable virtual display.
     //if (Platform.isAndroid) WebView.platform = AndroidWebView();
@@ -36,30 +57,8 @@ class _TicketBookingPaymentSectionState extends State<TicketBookingPaymentSectio
               height: MediaQuery.of(context).size.height-210.h,
               width: MediaQuery.of(context).size.width,
 
-              child: WebView(
-                //initialUrl: widget.url,
-                initialUrl: "https://sandbox.sslcommerz.com/EasyCheckOut/testcde976302a42292a9854cbedd764758079c",
-                javascriptMode: JavascriptMode.unrestricted,
-                onWebViewCreated: (WebViewController webViewController) {
-
-                },
-                onProgress: (int progress) {
-                  print('WebView is loading (progress : $progress%)');
-                },
-                javascriptChannels: <JavascriptChannel>{
-
-                },
-                navigationDelegate: (NavigationRequest request) {
-                  return NavigationDecision.navigate;
-                },
-                onPageStarted: (String url) {
-                  print('Page started loading: $url');
-                },
-                onPageFinished: (String url) {
-                  print('Page finished loading: $url');
-                },
-                gestureNavigationEnabled: true,
-                backgroundColor: const Color(0x00000000),
+              child: webViewController==null?const SizedBox():WebViewWidget(
+                controller: webViewController!,
               ),
               ),
           ],
