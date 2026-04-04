@@ -5,15 +5,12 @@ import 'package:chillhall_app/providers/booking_provider.dart';
 import 'package:chillhall_app/providers/slider_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
-import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/auth/login/login_screen.dart';
-import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_info_screen.dart';
 import 'package:chillhall_app/shimmers/concert_slider_shimmer.dart';
-import 'package:chillhall_app/shimmers/listitems/concert_item_shimmer.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -57,7 +54,7 @@ class _ConcertSliderState extends State<ConcertSlider>{
                     //check user logged in or not
                     if(Provider.of<AuthProvider>(context,listen: false).userData?.userId ==null){
                       //user not logged in.
-                      pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
+                      PersistentNavBarNavigator.pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
                       return;
                     }
                     //set details for booking
@@ -71,7 +68,7 @@ class _ConcertSliderState extends State<ConcertSlider>{
 
                     Provider.of<BookingProvider>(context,listen: false).updateTicketBookingModel(data);
                     //push to event details screen
-                    pushNewScreen(context, screen: TicketBookingInfoScreen(),withNavBar: false);
+                    PersistentNavBarNavigator.pushNewScreen(context, screen: TicketBookingInfoScreen(),withNavBar: false);
                   },
                 );
               },

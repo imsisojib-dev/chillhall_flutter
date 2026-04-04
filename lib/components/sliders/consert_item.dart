@@ -38,7 +38,7 @@ class ConcertItem extends StatelessWidget{
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(concertTittle??"",style: Theme.of(context).textTheme.headline5,),
+                Text(concertTittle??"",style: Theme.of(context).textTheme.displayMedium,),
                 Row(
                   children: [
                     Row(
