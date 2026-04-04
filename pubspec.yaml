@@ -36,32 +36,32 @@ dependencies:
   cupertino_icons: ^1.0.2
 
   http: ^1.1.0
-  get_it: ^6.1.1
+  get_it: ^9.2.1
   provider: ^6.1.2
   fluro: ^2.0.3
   shared_preferences: ^2.0.5
   shimmer: ^3.0.0
   animations: ^2.0.2
 
-  carousel_slider: ^4.0.0
-  smooth_page_indicator: ^1.0.0+2
+  carousel_slider: ^5.1.2
+  smooth_page_indicator: ^2.0.1
 
-  persistent_bottom_nav_bar: ^4.0.2
+  persistent_bottom_nav_bar: ^6.2.1
 
-  flutter_widget_from_html: ^0.15.0
+  flutter_widget_from_html: ^0.17.1
   flutter_html: ^3.0.0-beta.2
 
-  timelines: ^0.1.0
+  timelines_plus: ^2.0.0
   timeline_tile: ^2.0.0
-  slide_countdown: ^1.6.1
-  fluttertoast: ^8.0.9
-  flutter_hooks: ^0.20.5
+  slide_countdown: ^2.0.2
+  fluttertoast: ^9.0.0
+  flutter_hooks: ^0.21.3+1
   cached_network_image: ^3.2.0
   intl_phone_field: ^3.2.0
   flutter_screenutil: ^5.3.1  #adapting screen sized
   webview_flutter: ^4.7.0
   video_player: ^2.8.6
-  share_plus: ^7.2.2
+  share_plus: ^12.0.2
   vimeo_player_flutter: ^0.1.0
 
 dev_dependencies:
@@ -73,7 +73,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^3.0.2
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
