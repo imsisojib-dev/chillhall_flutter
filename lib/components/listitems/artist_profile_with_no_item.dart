@@ -56,7 +56,7 @@ class ArtistProfileWithNoItem extends StatelessWidget{
                       children: [
                         Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
                         SizedBox(width: 4.w,),
-                        Text(heartNo??"",style: Theme.of(context).textTheme.bodyText2),
+                        Text(heartNo??"",style: Theme.of(context).textTheme.bodyMedium),
                       ],
                     ),
                   ],
