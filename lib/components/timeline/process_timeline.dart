@@ -1,11 +1,9 @@
 import 'dart:math';
-
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:timelines/timelines.dart';
+import 'package:timelines_plus/timelines_plus.dart';
 
 const kTileHeight = 50.0;
 

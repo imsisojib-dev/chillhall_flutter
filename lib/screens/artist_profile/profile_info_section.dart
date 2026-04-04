@@ -1,12 +1,11 @@
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/components/buttons/button_stroke.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
-import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/main/main_screen.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/create_event_provider.dart';
@@ -35,7 +34,7 @@ class ArtistProfileInfoSection extends StatelessWidget{
                 children: [
                   Icon(CupertinoIcons.heart_solid,color: AppColors.red400,),
                   SizedBox(width: 4,),
-                  Text(heartNo??"0",style: Theme.of(context).textTheme.bodyText2),
+                  Text(heartNo??"0",style: Theme.of(context).textTheme.bodyMedium),
                 ],
               ),
             ],
@@ -58,8 +57,7 @@ class ArtistProfileInfoSection extends StatelessWidget{
                     data.artistName = "$artistName " ;
                     data.artistCategory = "Singer";
                     Provider.of<CreateEventProvider>(context,listen: false).updateCreateEventRequest(data);
-                    //Navigator.pushNamedAndRemoveUntil(context, Routes.MAIN_SCREEN_EVENT, (route) => false);
-                    pushNewScreen(context, screen: MainScreen(initialIndex: 1,),withNavBar: false);
+                    PersistentNavBarNavigator.pushNewScreen(context, screen: MainScreen(initialIndex: 1,),withNavBar: false);
                   },
                 ),
                 flex: 1,

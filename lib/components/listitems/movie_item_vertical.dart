@@ -1,14 +1,8 @@
-import 'package:chillhall_app/components/buttons/button_filled.dart';
-import 'package:chillhall_app/components/buttons/button_stroke.dart';
-import 'package:chillhall_app/components/imageview/circular_imageview.dart';
-import 'package:chillhall_app/enums/imagetype_enum.dart';
 import 'package:chillhall_app/resources/color_resources.dart';
 import 'package:chillhall_app/resources/images.dart';
-import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 
 class MovieItemVertical extends StatelessWidget{
   final bool isNumberVisible;

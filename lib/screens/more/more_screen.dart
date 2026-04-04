@@ -3,10 +3,9 @@ import 'package:chillhall_app/providers/auth_provider.dart';
 import 'package:chillhall_app/router/routes.dart';
 import 'package:chillhall_app/screens/auth/login/login_screen.dart';
 import 'package:chillhall_app/screens/more/profile_info_section.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 import 'more_item.dart';
@@ -48,7 +47,7 @@ class MoreScreen extends StatelessWidget{
                         function: (){
                           authProvider.logout();
                           Fluttertoast.showToast(msg: "Logout Successful");
-                          pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
+                          PersistentNavBarNavigator.pushNewScreen(context, screen: LoginScreen(),withNavBar: false);
                         },
                       ),
                     ):Container();

@@ -1,4 +1,3 @@
-import 'package:chillhall_app/components/basic_textfield.dart';
 import 'package:chillhall_app/components/buttons/button_filled.dart';
 import 'package:chillhall_app/di_container.dart';
 import 'package:chillhall_app/providers/booking_provider.dart';
@@ -7,11 +6,10 @@ import 'package:chillhall_app/screens/ticket-booking/ticket_booking_basic_info_s
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_payment_section.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_pricing_section.dart';
 import 'package:chillhall_app/screens/ticket-booking/ticket_booking_timelines_section.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 class TicketBookingInfoScreen extends StatefulWidget {
@@ -41,7 +39,7 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
     // TODO: implement didChangeDependencies
     super.didChangeDependencies();
 
-    WidgetsBinding.instance?.addPostFrameCallback((_){
+    WidgetsBinding.instance.addPostFrameCallback((_){
 
       Provider.of<BookingProvider>(context,listen: false).timelineIndex = widget.timelineIndex!;
 
@@ -86,7 +84,7 @@ class _TicketBookingInfoScreenState extends State<TicketBookingInfoScreen> {
                         Fluttertoast.showToast(msg: "Failed to generate payment. Please try again later.");
                         return;
                       }
-                      pushNewScreen(context, screen: TicketBookingPaymentSection(
+                      PersistentNavBarNavigator.pushNewScreen(context, screen: TicketBookingPaymentSection(
                           url: callbackUrl
                       ),
                         withNavBar: false,

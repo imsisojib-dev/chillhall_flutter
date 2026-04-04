@@ -1,7 +1,6 @@
 import 'package:chillhall_app/router/routes.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 
 class MoreItem extends StatelessWidget{
   final String? name;
@@ -15,7 +14,7 @@ class MoreItem extends StatelessWidget{
     return InkWell(
       onTap: (){
         if(route!=null) {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: RouteFinder.findRoute(route!),
             withNavBar: false, // OPTIONAL VALUE. True by default.

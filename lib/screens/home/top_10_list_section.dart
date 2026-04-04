@@ -1,9 +1,7 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
-import 'package:chillhall_app/components/listitems/artist_profile_item.dart';
 import 'package:chillhall_app/components/listitems/artist_profile_with_no_item.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 import '../../enums/imagetype_enum.dart';
@@ -37,7 +35,7 @@ class TopArtistSection extends StatelessWidget{
                       image: ApiRepository.imageBaseUrl+"${artistProvider.top10ArtistList[index].artistImage}",
                       imageType: ImageTypeEnum.network,
                       function: (){
-                        pushNewScreen(
+                        PersistentNavBarNavigator.pushNewScreen(
                             context,
                             screen: ArtistProfileScreen(
                               artistModel: artistProvider.artistList[index],

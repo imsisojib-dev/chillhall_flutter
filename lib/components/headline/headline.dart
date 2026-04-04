@@ -22,7 +22,7 @@ class HeadLine extends StatelessWidget{
           children: [
             Container(height: 20,width: 4,color: AppColors.red400,),
             SizedBox(width: 8,),
-            Text(tittleText??"",style: Theme.of(context).textTheme.headline5,)
+            Text(tittleText??"",style: Theme.of(context).textTheme.displayMedium,)
           ],
         ),
         suffix==null?Text(captionText??"",style: TextDecorations.getNormalTextStyle(context,fontSize: 16.0),):suffix!

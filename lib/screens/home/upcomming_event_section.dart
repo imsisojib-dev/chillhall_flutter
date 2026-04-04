@@ -1,13 +1,11 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chillhall_app/components/headline/headline.dart';
 import 'package:chillhall_app/components/listitems/event_item.dart';
-import 'package:chillhall_app/model/event_model.dart';
 import 'package:chillhall_app/providers/event_provider.dart';
 import 'package:chillhall_app/repositories/api_repository.dart';
 import 'package:chillhall_app/screens/event_details/event_details_screen.dart';
 import 'package:chillhall_app/shimmers/listitems/shimmer_event_item.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 class UpComingEventSection extends StatelessWidget{
@@ -33,7 +31,7 @@ class UpComingEventSection extends StatelessWidget{
                       artists: eventProvider.upComingEventList[index].artistName,
                       eventImageLink: ApiRepository.imageBaseUrl+"${eventProvider.upComingEventList[index].eventImage}",
                       function: (){
-                        pushNewScreen(
+                        PersistentNavBarNavigator.pushNewScreen(
                             context,
                             screen: EventDetailsScreen(
                               eventModel: eventProvider.upComingEventList[index],

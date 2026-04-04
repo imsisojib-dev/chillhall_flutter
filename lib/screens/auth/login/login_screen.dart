@@ -13,7 +13,7 @@ import 'package:chillhall_app/theme/text_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
 
@@ -52,7 +52,7 @@ class LoginScreen extends StatelessWidget {
                               Text("Don't have an account?",style: TextDecorations.getNormalTextStyle(context,fontSize: 12.0),),
                               SizedBox(width: 4,),
                               InkWell(onTap: (){
-                                pushNewScreen(
+                                PersistentNavBarNavigator.pushNewScreen(
                                   context,
                                   screen: SignUpScreen(),
                                   withNavBar: false, // OPTIONAL VALUE. True by default.
