@@ -22,7 +22,7 @@ class BasicAppBar extends StatelessWidget{
                 Navigator.pop(context);
               },child: Icon(CupertinoIcons.back)),
               SizedBox(width: 16,),
-              Text(tittle,style: Theme.of(context).textTheme.bodyText1,),
+              Text(tittle,style: Theme.of(context).textTheme.bodyMedium,),
             ],),
             suffix??Container(),
           ],
